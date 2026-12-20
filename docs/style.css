@@ -438,6 +438,29 @@ form .primary{width:100%}
 #hero.night.tape .primary{color:#241810;background:#fcd239}
 #hero.night.tape .secondary{background:#241810e6;border-color:#f9dc8e6b}
 #hero.night.tape .secondary:hover{background:#5a2715}
+/* 雪人值夜班 · cream type, a red scarf and snow against the night sky. */
+.epJump.snow{color:#fff4d5;background:#a81c1f;border-color:#ffc483}
+.epJump.snow img{box-shadow:0 0 0 1px #ffdca3}
+.epJump.snow:hover{background:#c32c23}
+#hero.night.snow{
+ background:radial-gradient(ellipse at 84% 125%,#eca34c 1%,#b1472f66 24%,transparent 48%),
+  linear-gradient(113deg,#09162d,#153355 61%,#2c5675);
+ box-shadow:inset 0 0 0 1px #bddae924;
+}
+#hero.night.snow:before{
+ inset:0;filter:none;opacity:.85;
+ background:radial-gradient(ellipse 1.9px 2.7px,#fff2d6 62%,transparent) 9px 26px / 107px 79px,
+  radial-gradient(circle,#fff7e3 1px,transparent 1.6px) 6px 3px / 59px 61px,
+  radial-gradient(circle,#fff0c0 1px,transparent 2px) 28px 8px / 87px 111px;
+ mask-image:linear-gradient(90deg,transparent 26%,#000 68%);
+}
+#hero.night.snow:after{box-shadow:0 14px 32px #0711258c,0 0 0 2px #ffe4ad;border-radius:5px}
+#hero.night.snow h1{color:#ffefc4;text-shadow:2px 2px 0 #d72819,4px 4px 0 #821613}
+#hero.night.snow .eyebrow{color:#ffd48b}
+#hero.night.snow .primary{color:#7a1517;background:#ffedbf}
+#hero.night.snow .primary:hover{background:#fff7e2}
+#hero.night.snow .secondary{background:#0d1c36db;border-color:#bbdef182}
+#hero.night.snow .secondary:hover{background:#25496b}
 .epRoute,.epRoute span{display:flex;align-items:center}
 .epRoute span+span:before{
  content:"";width:clamp(20px,4vw,58px);height:7px;margin-inline:clamp(7px,1.2vw,14px);
@@ -447,11 +470,19 @@ form .primary{width:100%}
 }
 #shelf .epShelf .flat{color:#ffd18c;min-height:36px}
 #shelf .epShelf.tape .flat{color:#fcd239}
+#shelf .epShelf.snow .flat{color:#ffdc99}
+.epShelf.snow .epRoute span+span:before{
+ width:14px;height:14px;background:#ffd47a;
+ clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
 .epShelf.tape .epRoute span+span:before{
  height:9px;width:20px;transform:skewX(-22deg);
  background:linear-gradient(90deg,#fcd239 35%,transparent 35% 45%,#ef591c 45% 70%,transparent 70% 80%,#ef591c 80%);
 }
 @media(max-width:620px){
+ #hero.night.snow h1{font-size:clamp(26px,8vw,40px);min-height:2em}
+ #hero.night.snow:before{mask-image:linear-gradient(90deg,transparent 44%,#000 82%)}
+ #hero.night.snow .eyebrow{font-size:11px;letter-spacing:.8px}
  #hero.night.tape h1{font-size:clamp(25px,7.8vw,40px);min-height:2.1em}
  #hero.night.tape:before{mask-image:linear-gradient(90deg,transparent 64%,#000 82%)}
  #hero.night.street h1{font-size:clamp(32px,9vw,42px);min-height:1.9em}
@@ -459,6 +490,6 @@ form .primary{width:100%}
  .epRoute span+span:before{width:clamp(15px,5vw,30px);margin-inline:6px}
 }
 @media(max-width:365px){
- #hero.night:is(.street,.tape) .eyebrow{font-size:10.5px;letter-spacing:.6px}
+ #hero.night:is(.street,.tape,.snow) .eyebrow{font-size:10.5px;letter-spacing:.6px}
  .epRoute span+span:before{margin-inline:4px}
 }

@@ -1,12 +1,13 @@
 'use strict';
 // Each Mandarin EP owns its track order. Numbered K-pop collections stay separate.
 const eps=[
- {key:'tape',name:'反面也有歌',songs:window.TAPE_SONGS,stops:['旱冰場','辦公室','老廠房']},
+ {key:'snow',name:'雪人值夜班',songs:window.SNOW_SONGS,stops:['雪夜廣場','送貨路上','窗邊'],genre:'聖誕特輯',kicker:'CHRISTMAS  /  2026.12',aliases:'聖誕節 圣诞节 Christmas Xmas'},
+ {key:'tape',name:'反面也有歌',songs:window.TAPE_SONGS,stops:['旱冰場','辦公室','老廠房'],kicker:'MANDARIN RAP  /  精修版'},
  {key:'street',name:'這條街',songs:window.STREET_SONGS,stops:['早班公車','街口髮廊','樓梯間']},
  {key:'party',name:'散席以後',songs:window.PARTY_SONGS}
-].filter(ep=>ep.songs?.length).map(({key,name,songs,stops})=>({
- key,name,stops,pic:key,art:songs[0].art,genre:'華語饒舌',tracks:songs.map(song=>song.id),
- songs:songs.map((song,i)=>({...song,album:name,record:key,track:i+1,sub:song.sub||name}))
+].filter(ep=>ep.songs?.length).map(({key,name,songs,stops,aliases,genre='華語饒舌',kicker='MANDARIN RAP  /  EP'})=>({
+ key,name,stops,pic:key,art:songs[0].art,genre,kicker,tracks:songs.map(song=>song.id),
+ songs:songs.map((song,i)=>({...song,album:name,albumAliases:aliases,record:key,track:i+1,sub:song.sub||name}))
 }))
 window.SONGS.unshift(...eps.flatMap(ep=>ep.songs))
 const albumArt=p=>p.art||'art/'+p.pic+'.webp'
@@ -295,7 +296,7 @@ function draw(resetScroll=false){
  if(onStats())return drawStats(resetScroll)
  const p=group(),movies=!q&&page==='videos'
  let list=q?ids.slice():p?p.tracks.slice():page==='fav'?fav.slice():ids.slice()
- if(q){let words=q.toLowerCase().replace(/['’\s]/g,'');list=list.filter(id=>{let s=byId[id];return [s.title,s.genre,s.album,s.story,s.sub,s.kind,s.id,s.kind==='韓語'?'KPOP K-POP':'',...s.versions.map(v=>v.label+' '+(v.lyrics||[]).flat().join(''))].join(' ').toLowerCase().replace(/['’\s]/g,'').includes(words)})}
+ if(q){let words=q.toLowerCase().replace(/['’\s]/g,'');list=list.filter(id=>{let s=byId[id];return [s.title,s.genre,s.album,s.albumAliases,s.story,s.sub,s.kind,s.id,s.kind==='韓語'?'KPOP K-POP':'',...s.versions.map(v=>v.label+' '+(v.lyrics||[]).flat().join(''))].join(' ').toLowerCase().replace(/['’\s]/g,'').includes(words)})}
  let allkinds=new Set(list.map(x=>byId[x].kind))
  if(kind!=='全部'&&!allkinds.has(kind))kind='全部'
  visible=list.filter(id=>kind==='全部'||byId[id].kind===kind)
@@ -304,7 +305,7 @@ function draw(resetScroll=false){
  let h=q?'搜尋結果':p?p.name:page==='home'?'原創音樂庫':sections.find(a=>a[0]===page)[2]
  const album=['soran','dance','ring'].includes(page)&&!q, night=!q&&newPages.includes(p), annual=night&&(p===release||p===bonus), customPage=p&&!p.pic&&!q
  const ep=night&&eps.includes(p), spotlight=page==='home'&&!q&&kind==='全部'&&eps[0]
- const hint=ep?'MANDARIN RAP  /  EP':night?(annual?'SOUNDROOM  /  K-POP':'K-POP  /  '+String(special.indexOf(p)+1).padStart(2,'0')):q?'SEARCH':p?(album?(page==='ring'?'WHO ORDERED THIS?   /   ALBUM':page==='dance'?'I CAN’T DANCE!   /   ALBUM':'소란주의보   /   ALBUM'):'PLAYLIST'):({home:'ORIGINAL COLLECTION',fav:'FAVORITES',history:'RECENTLY PLAYED',videos:'MUSIC VIDEOS'})[page]
+ const hint=ep?p.kicker:night?(annual?'SOUNDROOM  /  K-POP':'K-POP  /  '+String(special.indexOf(p)+1).padStart(2,'0')):q?'SEARCH':p?(album?(page==='ring'?'WHO ORDERED THIS?   /   ALBUM':page==='dance'?'I CAN’T DANCE!   /   ALBUM':'소란주의보   /   ALBUM'):'PLAYLIST'):({home:'ORIGINAL COLLECTION',fav:'FAVORITES',history:'RECENTLY PLAYED',videos:'MUSIC VIDEOS'})[page]
  const summary=movies?'5 部影片<b></b>2 部 MV、3 部專輯串聽':visible.length+' 首歌曲'+(visible.length?'<b></b>'+dur(sec):'')+(!q&&page==='home'&&kind==='全部'?'<b></b>'+S.reduce((n,s)=>n+s.versions.length,0)+' 個版本':'')
  const actions=night&&!ep?pill('allplay','play','播放全部','','primary')+pill('sample','bars','精華串聽'):movies?pill('movie','play','播放 MV','cheese','primary')+pill('movie','album','新輯串聽','ring'): (visible.length?pill('allplay','play','播放全部','','primary')+(album?pill('movie','movie','精華串聽',page==='soran'?'sampler':page):pill('mix','shuffle','隨機播放')):'')+(customPage?btn('editlist','edit','編輯播放清單','ib',page):'')
  $('hero').className=ep?'night '+p.key:night?'night':album?'is-'+page:''
