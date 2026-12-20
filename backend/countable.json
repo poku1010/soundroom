@@ -914,5 +914,17 @@
  "audio/street3.m4a": [
   "street3",
   77032
+ ],
+ "audio/tape1.m4a": [
+  "tape1",
+  121573
+ ],
+ "audio/tape2.m4a": [
+  "tape2",
+  96909
+ ],
+ "audio/tape3.m4a": [
+  "tape3",
+  118437
  ]
 }
