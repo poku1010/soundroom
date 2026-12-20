@@ -1,6 +1,6 @@
 # Soundroom 原創音樂庫
 
-**[英語聖誕新作《Leave a Star On》](https://poku1010.github.io/soundroom/?album=star)　·　[中文版《雪人值夜班》](https://poku1010.github.io/soundroom/?album=snow)　·　[《反面也有歌》精修版](https://poku1010.github.io/soundroom/?album=tape&v=tape2)　·　[《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)**
+**[英語聖誕《Leave a Star On》女聲新版](https://poku1010.github.io/soundroom/?album=star&v=glow1)　·　[中文版《雪人值夜班》](https://poku1010.github.io/soundroom/?album=snow)　·　[《反面也有歌》精修版](https://poku1010.github.io/soundroom/?album=tape&v=tape2)　·　[《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)**
 
 [全部歌曲](https://poku1010.github.io/soundroom/)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)
 
@@ -8,17 +8,17 @@
 
 平安夜，我還穿著短袖，你那裡的雪已經積到膝蓋。你把手機鏡頭轉向街上，那一瞬間，我也回到了家。
 
-[連播英文版](https://poku1010.github.io/soundroom/?album=star)　·　2026 年 12 月發行。三首聖誕歌重新填上英文歌詞、編曲，採用 AI 合成人聲與伴奏。播放時點「歌詞」可看英文與繁中翻譯，點任一句就能從那裡聽。
+[連播女聲新版](https://poku1010.github.io/soundroom/?album=star&v=glow1)　·　2026 年 12 月發行。前兩首保留原來的女聲，把聖誕旋律放輕，讓它跟著伴奏起伏。〈Special Delivery〉改由女聲重新演唱。全輯採用 AI 合成人聲與伴奏。
 
-| 曲序 | 英文歌名 | 中文原作 | 音檔 |
-| --- | --- | --- | --- |
-| 01 | Leave a Star On | 留一盞星光 | [收聽](https://poku1010.github.io/soundroom/audio/star1.m4a) |
-| 02 | Snowman on the Night Shift | 雪人值夜班 | [收聽](https://poku1010.github.io/soundroom/audio/star2.m4a) |
-| 03 | Special Delivery | 聖誕老人請簽收 | [收聽](https://poku1010.github.io/soundroom/audio/star3.m4a) |
+| 曲序 | 英文歌名 | 中文原作 | 女聲新版 | 原版 |
+| --- | --- | --- | --- | --- |
+| 01 | Leave a Star On | 留一盞星光 | [收聽](https://poku1010.github.io/soundroom/audio/glow1.m4a) | [收聽](https://poku1010.github.io/soundroom/audio/star1.m4a) |
+| 02 | Snowman on the Night Shift | 雪人值夜班 | [收聽](https://poku1010.github.io/soundroom/audio/glow2.m4a) | [收聽](https://poku1010.github.io/soundroom/audio/star2.m4a) |
+| 03 | Special Delivery | 聖誕老人請簽收 | [收聽](https://poku1010.github.io/soundroom/audio/glow3.m4a) | [收聽](https://poku1010.github.io/soundroom/audio/star3.m4a) |
 
-三首歌各引用一小段聖誕旋律。第一首的豎琴與鐘琴奏出《Silent Night》，第二首在舞曲間奏裡穿插《Jingle Bells》，第三首則讓《We Wish You a Merry Christmas》化作門鈴。英文歌詞和主唱旋律均為新寫，器樂聲部採用 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 的豎琴、鐘琴和風鈴取樣。
+點「歌詞」可看英文與繁中翻譯，點任一句就能從那裡聽。在「歌曲資訊」裡可選「女聲新版」或「原版」，也能切換到對應的中文歌。
 
-在任一首聖誕歌的「歌曲資訊」中，點「聽中文版」或「聽英文版」可直接切換同一個故事。兩版的收藏和收聽紀錄分開保存。
+三首歌曲的編曲依序引用《Silent Night》、《Jingle Bells》和《We Wish You a Merry Christmas》的旋律片段。部分樂器取樣來自 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)。
 
 ## 雪人值夜班
 
@@ -68,7 +68,7 @@
 
 ## 曲庫
 
-目前共 211 個曲目、243 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 210 首歌的 238 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
+目前共 211 個曲目、246 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 210 首歌的 241 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
 
 ## 播放與紀錄
 
