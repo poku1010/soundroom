@@ -938,5 +938,17 @@
  "audio/snow3.m4a": [
   "snow3",
   98185
+ ],
+ "audio/star1.m4a": [
+  "star1",
+  116028
+ ],
+ "audio/star2.m4a": [
+  "star2",
+  109480
+ ],
+ "audio/star3.m4a": [
+  "star3",
+  82809
  ]
 }
