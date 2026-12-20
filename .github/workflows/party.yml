@@ -1,0 +1,38 @@
+name: Add the verified Soundroom EP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/party.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'poku1010/soundroom' && github.actor == 'poku1010'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the original songs, player and lyrics
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib, json, zipfile, subprocess
+          sha = lambda file: hashlib.sha256(Path(file).read_bytes()).hexdigest()
+          upload = 'Soundroom-EP.zip'
+          assert sha(upload) == '070a92c62e57ca3da0836106b34fd4cf16f4a85c27c79019fceea6ac54d47dcc'
+          with zipfile.ZipFile(upload) as z:
+              assert z.testzip() is None
+              z.extractall()
+          manifest = json.loads(Path('release.json').read_text())
+          assert len(manifest) == 321
+          for path,want in manifest.items():
+              assert sha(path) == want, path
+          print('Verified all 321 files, including three new audio files.')
+      - name: Publish the album and its direct links
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs tests scripts README.md backend/countable.json release.json
+          git rm Soundroom-EP.zip
+          git commit -m 'Add 散席以後 with three songs and timed Traditional Chinese lyrics'
+          git push origin HEAD:main
