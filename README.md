@@ -1,18 +1,32 @@
 # Soundroom 原創音樂庫
 
-**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《反面也有歌》](https://poku1010.github.io/soundroom/?album=tape)　·　[《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
+**[聖誕新作《雪人值夜班》](https://poku1010.github.io/soundroom/?album=snow)　·　[《反面也有歌》精修版](https://poku1010.github.io/soundroom/?album=tape&v=tape2)　·　[《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)**
+
+[全部歌曲](https://poku1010.github.io/soundroom/)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)
+
+## 雪人值夜班
+
+平安夜，廣場上的雪人戴起耳機。從第一拍迪斯可，聽到窗邊那盞小燈。
+
+[連播聖誕三首歌](https://poku1010.github.io/soundroom/?album=snow)　·　2026 年 12 月發行。Soundroom 原創華語歌曲，採用 AI 合成人聲與編曲，附繁中同步歌詞。
+
+| 曲序 | 歌名 | 曲風 | 音檔 |
+| --- | --- | --- | --- |
+| 01 | 雪人值夜班 | 聖誕迪斯可 | [收聽](https://poku1010.github.io/soundroom/audio/snow1.m4a) |
+| 02 | 聖誕老人請簽收 | 幽默饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/snow2.m4a) |
+| 03 | 留一盞星光 | 抒情慢歌 | [收聽](https://poku1010.github.io/soundroom/audio/snow3.m4a) |
 
 ## 反面也有歌
 
 鉛筆轉兩圈，磁帶倒回九八年冬天的旱冰場。下一首，老闆推開會議室的門，說只耽誤大家兩分鐘。最後一站是老廠房，吉他剛接上音箱。
 
-[從第一首連播](https://poku1010.github.io/soundroom/?album=tape)　·　Soundroom 原創華語饒舌，採用 AI 合成人聲與編曲。點「歌詞」可以跟唱，也能點選某一句重聽。
+[連播三首精修版](https://poku1010.github.io/soundroom/?album=tape&v=tape2)　·　Soundroom 原創華語饒舌，採用 AI 合成人聲與編曲。原有收藏與收聽紀錄保留。
 
 | 曲序 | 歌名 | 曲風 | 音檔 |
 | --- | --- | --- | --- |
-| 01 | 倒帶舞王 | 復古迪斯可 | [收聽](https://poku1010.github.io/soundroom/audio/tape1.m4a) |
-| 02 | 格局打開 | 職場諷刺饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape2.m4a) |
-| 03 | 再來一首 | 搖滾饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape3.m4a) |
+| 01 | 倒帶舞王 | 復古迪斯可 | [收聽](https://poku1010.github.io/soundroom/audio/tape1.m4a?v=tape2) |
+| 02 | 格局打開 | 職場諷刺饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape2.m4a?v=tape2) |
+| 03 | 再來一首 | 搖滾饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape3.m4a?v=tape2) |
 
 ## 這條街
 
@@ -38,7 +52,7 @@
 
 ## 曲庫
 
-目前共 205 個曲目、237 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 204 首歌的 232 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
+目前共 208 個曲目、240 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 207 首歌的 235 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
 
 ## 播放與紀錄
 
