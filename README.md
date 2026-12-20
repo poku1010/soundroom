@@ -1,6 +1,18 @@
 # Soundroom 原創音樂庫
 
-**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
+**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《反面也有歌》](https://poku1010.github.io/soundroom/?album=tape)　·　[《這條街》](https://poku1010.github.io/soundroom/?album=street)　·　[《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
+
+## 反面也有歌
+
+鉛筆轉兩圈，磁帶倒回九八年冬天的旱冰場。下一首，老闆推開會議室的門，說只耽誤大家兩分鐘。最後一站是老廠房，吉他剛接上音箱。
+
+[從第一首連播](https://poku1010.github.io/soundroom/?album=tape)　·　Soundroom 原創華語饒舌，採用 AI 合成人聲與編曲。點「歌詞」可以跟唱，也能點選某一句重聽。
+
+| 曲序 | 歌名 | 曲風 | 音檔 |
+| --- | --- | --- | --- |
+| 01 | 倒帶舞王 | 復古迪斯可 | [收聽](https://poku1010.github.io/soundroom/audio/tape1.m4a) |
+| 02 | 格局打開 | 職場諷刺饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape2.m4a) |
+| 03 | 再來一首 | 搖滾饒舌 | [收聽](https://poku1010.github.io/soundroom/audio/tape3.m4a) |
 
 ## 這條街
 
@@ -26,7 +38,7 @@
 
 ## 曲庫
 
-目前共 202 個曲目、234 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 201 首歌的 229 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
+目前共 205 個曲目、237 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 204 首歌的 232 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
 
 ## 播放與紀錄
 
