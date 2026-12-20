@@ -1154,15 +1154,16 @@ test('holiday searches find both Christmas EPs in order and allow filtering by l
   search.value='英文版';search.emit('input')
   assert.equal(p.run('visible.slice(0,3).join()'),'star1,star2,star3')
 })
+const mixPath=url=>url==='audio/glow3.m4a'?url+'?v=glow2':url
 test('the female mix link previews all three tracks without replacing saved picks',()=>{
   const picks={star1:1,star2:1,star3:1,door:1}
-  const p=setup({picks},'star&v=glow1')
+  const p=setup({picks},'star&v=glow1&mix=2')
   assert.equal(p.count(),0)
   assert.equal((p.get('collection').innerHTML.match(/女聲新版/g)||[]).length,3)
   assert.deepEqual(p.read('picks'),picks)
   p.act('allplay')
   for(let i=1;i<=3;i++){
-    assert.equal(p.audio.currentSrc,pagesBase.href+'audio/glow'+i+'.m4a')
+    assert.equal(p.audio.currentSrc,pagesBase.href+mixPath('audio/glow'+i+'.m4a'))
     if(i<3)p.act('next')
   }
   p.act('details','star3')
@@ -1170,7 +1171,7 @@ test('the female mix link previews all three tracks without replacing saved pick
   p.act('pick','star3','1')
   assert.equal(p.audio.currentSrc,pagesBase.href+'audio/star3.m4a')
   p.act('pick','star3','0')
-  assert.equal(p.audio.currentSrc,pagesBase.href+'audio/glow3.m4a')
+  assert.equal(p.audio.currentSrc,pagesBase.href+'audio/glow3.m4a?v=glow2')
   assert.deepEqual(p.read('picks'),{...picks,star3:0})
   const q=setup({picks:p.read('picks')},'star')
   q.act('allplay')
@@ -1178,7 +1179,7 @@ test('the female mix link previews all three tracks without replacing saved pick
   q.act('next')
   assert.equal(q.audio.currentSrc,pagesBase.href+'audio/star2.m4a')
   q.act('next')
-  assert.equal(q.audio.currentSrc,pagesBase.href+'audio/glow3.m4a')
+  assert.equal(q.audio.currentSrc,pagesBase.href+'audio/glow3.m4a?v=glow2')
 })
 test('each English phrase and its translation share one searchable, tappable lyric cue',()=>{
   const p=setup({},'star')
@@ -1216,7 +1217,7 @@ test('Christmas story links choose matching recordings and respect each EP’s d
       assert.equal(p.current(),to)
       assert.equal(p.window.location.href,pagesBase.href+'?album='+album)
       assert.equal(p.run('queue.join()'),[1,2,3].map(i=>album+i).join())
-      assert.equal(p.audio.currentSrc,pagesBase.href+'audio/'+to.replace(/^star/,'glow')+'.m4a')
+      assert.equal(p.audio.currentSrc,pagesBase.href+mixPath('audio/'+to.replace(/^star/,'glow')+'.m4a'))
     }
   }
 })
@@ -1237,9 +1238,10 @@ for(const [ep,titles,revision='',audioPrefix=ep] of [
       assert.equal(p.run('track.art'),'art/'+ep+'.jpg')
       const url='audio/'+audioPrefix+(i+1)+'.m4a'
       assert.equal(p.run('version(track).url'),url)
-      assert.equal(p.audio.currentSrc,pagesBase.href+url+revision)
+      const src=mixPath(url+revision)
+      assert.equal(p.audio.currentSrc,pagesBase.href+src)
       p.act('details',id)
-      assert.ok(p.get('panel').innerHTML.includes('href="'+url+revision+'"'))
+      assert.ok(p.get('panel').innerHTML.includes('href="'+src+'"'))
       p.act('lyrics',id)
       assert.match(p.get('panel').innerHTML,/data-act="line"/)
       assert.doesNotMatch(p.get('panel').innerHTML,/books[/]/)
@@ -1254,7 +1256,7 @@ for(const [ep,titles,revision='',audioPrefix=ep] of [
   test(ep+' EP uses one mobile audio stream and follows lyrics across hidden chapter transitions',async()=>{
     const p=setup({},ep,true)
     p.act('allplay');await p.settle()
-    assert.deepEqual(p.requests,[1,2,3].map(i=>'audio/'+audioPrefix+i+'.m4a'+revision))
+    assert.deepEqual(p.requests,[1,2,3].map(i=>mixPath('audio/'+audioPrefix+i+'.m4a'+revision)))
     assert.equal(p.run('chapters.ids.length'),3)
     p.act('lyrics')
     const end=p.run('chapters.starts[2]')
@@ -1328,12 +1330,13 @@ test(ep+' remaster uses a fresh download and fallback URL, keeping prior listens
   assert.deepEqual(db.posts.map(row=>row.url),[url])
   assert.deepEqual(db.errors,[])
 })
-test('legacy prefetch and native playback share the revisioned audio key',async()=>{
-  const p=setup({},'party'),src='audio/party1.m4a?v=gold2'
+for(const [ep,from,to,src] of [['party','party3','party1','audio/party1.m4a?v=gold2'],['star','star2','star3','audio/glow3.m4a?v=glow2']])
+test(ep+' legacy prefetch and native playback share the revisioned audio key',async()=>{
+  const p=setup({},ep)
   p.window.AbortController=AbortController
   p.window.fetch=async url=>({status:200,headers:{get:()=>20000},blob:async()=>({type:'audio/mp4',size:20000,name:url})})
-  p.act('song','party3');p.playFor(p.audio.duration-10)
+  p.act('song',from);p.playFor(p.audio.duration-10)
   await p.settle();p.finish()
-  assert.equal(p.current(),'party1')
+  assert.equal(p.current(),to)
   assert.equal(p.blobs.get(p.audio.src),src)
 })
