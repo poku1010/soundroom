@@ -1,5 +1,9 @@
 'use strict';
 
+// A revised master can use a fresh HTTP cache key without changing the
+// canonical URL used by listening history, lyric offsets and play reports.
+function playbackURL(v){return v.src||v.url}
+
 // A media element can keep decoding a native audio file even when WebKit
 // suspends the page. Expose each song's own clock and played ranges to the UI.
 function chapterClock(audio, getGroup) {
@@ -33,7 +37,7 @@ async function loadSongs(items,controller,onProgress){
   while(next<limit&&!controller.signal.aborted){
    const i=next++
    try{
-    const response=await fetch(items[i].url,{signal:controller.signal,mode:'same-origin',cache:'force-cache'})
+    const response=await fetch(playbackURL(items[i]),{signal:controller.signal,mode:'same-origin',cache:'force-cache'})
     if(response.status!==200||Number(response.headers.get('Content-Length'))>5000000)throw Error('Unavailable')
     const bytes=new Uint8Array(await response.arrayBuffer())
     if(bytes.length<1000||bytes.length>5000000||String.fromCharCode(...bytes.subarray(4,8))!=='ftyp')throw Error('Not M4A')

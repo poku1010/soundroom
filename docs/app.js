@@ -382,7 +382,7 @@ async function warmNext(){
     navigator.connection?.saveData||navigator.onLine===false)return
  const next=upcoming()
  if(!next)return
- const url=version(byId[next]).url
+ const url=playbackURL(version(byId[next]))
  if(warm?.url===url)return
  discardWarm()
  const slot=warm={url,controller:new AbortController()}
@@ -445,7 +445,7 @@ function showLoad(done,n){
  $('loadingSongs').textContent=n>1?'準備背景連播 · '+done+' / '+n:'載入歌曲中…'
 }
 function prepareGroup(id){
- const items=batchFor(id),ctl=new AbortController(),key=items.map(v=>v.url).join('|')
+ const items=batchFor(id),ctl=new AbortController(),key=items.map(playbackURL).join('|')
  const slot={key,ctl,items,ready:0}
  const timeout=setTimeout(()=>ctl.abort(),22000)
  slot.promise=loadSongs(items,ctl,(done,total)=>{
@@ -462,7 +462,7 @@ function prefetchGroup(){
  warmGroup=prepareGroup(next)
 }
 function readGroup(v,offset,auto){
- const key=batchFor(current).map(item=>item.url).join('|')
+ const key=batchFor(current).map(playbackURL).join('|')
  if(warmGroup?.key!==key)cancelNextGroup()
  const slot=loading=warmGroup||prepareGroup(current)
  warmGroup=null
@@ -485,7 +485,7 @@ function attachSource(v,offset,auto,data){
  chapters=objectURL&&data?.ids?.length>1?data:null
  pendingSeek=offset>0?offset:null
  A.preload='auto'
- A.src=objectURL||v.url
+ A.src=objectURL||playbackURL(v)
  if(old)URL.revokeObjectURL(old)
  if(pendingSeek!==null)try{A.currentTime=pendingSeek}catch{}
  if(auto)playCurrent()
@@ -497,7 +497,7 @@ function changeSource(v,offset,auto){
  if(supportsFiles()&&attempt===0){
   discardWarm();readGroup(v,offset,auto)
  }else{
-  const file=warm?.url===v.url?warm.file:null
+  const file=warm?.url===playbackURL(v)?warm.file:null
   discardWarm();cancelNextGroup()
   attachSource(v,offset,auto,file?{blob:file}:null)
  }
@@ -869,7 +869,7 @@ function lyricsPanel(id){
  arrangeWords()
  if(id===current){lyricTick(didSeek?+$('seek').value:playerTime(),true);syncWordFrame()}
 }
-function download(s){const ext=version(s).url.split('.').pop();return `<a download="${e(s.title+'_'+version(s).label)}.${ext}" href="${version(s).url}">${ico('download')}下載 ${ext.toUpperCase()}</a>`}
+function download(s){const v=version(s),ext=v.url.split('.').pop();return `<a download="${e(s.title+'_'+v.label)}.${ext}" href="${e(playbackURL(v))}">${ico('download')}下載 ${ext.toUpperCase()}</a>`}
 function details(id){
  const s=byId[id],v=version(s)
  let detailsHtml=`<div class="details"><img class="art" src="${s.art}" alt="${s.title}封面"><div class="subhead"><h2 style="color:white">${e(s.title)}</h2>${heart(id)}</div><div class="subtitle">${e(getSub(s))} · ${e(s.genre)} · ${fmt(v.len)}</div><div class="actions">${pill('listen',current===id&&isPlaying()?'pause':'play',current===id&&isPlaying()?'暫停':'播放',id,'primary')}${v.lyrics?.length?pill('lyrics','mic','歌詞',id):''}${s.mv&&!versionIdx(s)?pill('movie','movie','MV',s.mv):''}${btn('menu','more','更多','ib',id)}</div>${s.story?'<p>'+e(s.story)+'</p>':''}`
