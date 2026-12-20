@@ -380,7 +380,7 @@ test('all lyric versions have increasing starts in range and valid alignment met
     }
     assert.ok(live.length>0,v.url)
   }
-  assert.equal(native+estimated,230);assert.equal(missing,4)
+  assert.equal(native+estimated,233);assert.equal(missing,4)
 })
 test('preload next at most once, use it, revoke when skipped and avoid preloading on Data Saver',async()=>{
   const p=setup(),requests=[]
@@ -759,7 +759,7 @@ for(const crossTab of [false,true])test('analytics opting back in mid-song via '
   p.finish();await listener.flush(true)
   assert.ok(db.posts.every(row=>row.heard<=3800),'private minute was included')
 })
-test('analytics client permits all 229 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
+test('analytics client permits all 232 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
   const {db,p,listener}=await testAudience()
   const j=p.run('createJournal')
   const a={currentTime:0,paused:false,duration:0,played:{length:1,start:()=>0,end:()=>a.currentTime}}
@@ -773,13 +773,13 @@ test('analytics client permits all 229 eligible versions and excludes exactly th
   }
   for(let i=0;i<15;i++)await listener.flush(true)
   assert.deepEqual(db.errors,[])
-  assert.equal(db.posts.length,229)
+  assert.equal(db.posts.length,232)
   assert.ok(db.posts.every(post=>post.state==='end'&&post.origin==='manual'&&post.heard===10000))
   const rows=await db.rows(30)
-  assert.equal(rows.length,201)
-  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),229)
+  assert.equal(rows.length,204)
+  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),232)
   const scores=p.window.soundroomTotals(p.window.SONGS,rows,'manual')
-  assert.equal(scores.filter(r=>r.done).length,201)
+  assert.equal(scores.filter(r=>r.done).length,204)
 })
 test('analytics network failure retries idempotently on reconnection',async()=>{
   const {db,p,listener,makeLog}=await testAudience()
@@ -1108,64 +1108,74 @@ test('Pages rejects invalid statistics URLs and falls back to private local hist
   }
 })
 
-test('這條街 leads the library, links to 散席以後 and stays outside the K-pop collections',()=>{
+test('反面也有歌 leads the library and links through both earlier EPs outside the K-pop collections',()=>{
   const p=setup({},'home')
-  assert.match(p.get('hero').innerHTML,/data-id="street".*這條街/)
-  assert.match(p.get('hero').innerHTML,/202 首歌曲.*234 個版本/)
-  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="street".*data-id="party"/)
-  p.act('nav','street')
-  assert.equal(p.window.location.href,pagesBase.href+'?album=street')
-  assert.equal(p.get('hero').className,'night street')
-  assert.match(p.get('shelf').innerHTML,/早班公車.*街口髮廊.*樓梯間/)
-  assert.match(p.get('shelf').innerHTML,/data-id="party"/)
-  assert.doesNotMatch(p.get('shelf').innerHTML,/books[/]/)
-  assert.doesNotMatch(p.get('hero').innerHTML,/K-POP|精華串聽/)
+  assert.match(p.get('hero').innerHTML,/data-id="tape".*反面也有歌/)
+  assert.match(p.get('hero').innerHTML,/205 首歌曲.*237 個版本/)
+  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="tape".*data-id="street".*data-id="party"/)
   assert.equal(p.run('release.tracks.length'),99)
   assert.equal(p.run('bonus.tracks.length'),45)
-  assert.equal(p.run('visible.join()'),'street1,street2,street3')
-})
-test('direct street EP link plays three songs in order with synced lyrics and working downloads',()=>{
-  const p=setup({current:'party1'},'street')
-  const titles=['全車探戈','就剪一點點','聲控燈']
-  assert.equal(p.current(),'street1')
-  p.act('allplay')
-  for(const [i,title] of titles.entries()){
-    const id='street'+(i+1)
-    assert.equal(p.current(),id)
-    assert.equal(p.run('track.title'),title)
-    assert.equal(p.run('track.art'),'art/street.jpg')
-    assert.equal(p.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a')
-    p.act('details',id)
-    assert.ok(p.get('panel').innerHTML.includes('href="audio/'+id+'.m4a"'))
-    p.act('lyrics',id)
-    assert.match(p.get('panel').innerHTML,/data-act="line"/)
-    assert.doesNotMatch(p.get('panel').innerHTML,/books[/]/)
-    assert.ok(p.run('wordVersion.times.length>0'))
-    p.act('close')
-    p.finish()
+  for(const [ep,route,older] of [
+    ['tape',/旱冰場.*辦公室.*老廠房/,'street'],
+    ['street',/早班公車.*街口髮廊.*樓梯間/,'party']
+  ]){
+    p.act('nav',ep)
+    assert.equal(p.window.location.href,pagesBase.href+'?album='+ep)
+    assert.equal(p.get('hero').className,'night '+ep)
+    assert.match(p.get('shelf').innerHTML,route)
+    assert.ok(p.get('shelf').innerHTML.includes('data-id="'+older+'"'))
+    assert.doesNotMatch(p.get('shelf').innerHTML,/books[/]/)
+    assert.doesNotMatch(p.get('hero').innerHTML,/K-POP|精華串聽/)
+    assert.equal(p.run('visible.join()'),[1,2,3].map(i=>ep+i).join())
   }
-  assert.equal(p.logs().filter(r=>r.done).length,3)
-  assert.equal(p.current(),'street1')
 })
-test('street EP uses one mobile audio stream and follows lyrics across hidden chapter transitions',async()=>{
-  const p=setup({},'street',true)
-  p.act('allplay');await p.settle()
-  assert.deepEqual(p.requests,['audio/street1.m4a','audio/street2.m4a','audio/street3.m4a'])
-  assert.equal(p.run('chapters.ids.length'),3)
-  p.act('lyrics')
-  const end=p.run('chapters.starts[2]')
-  p.visibility(true)
-  p.jump(end+1)
-  p.visibility(false)
-  assert.equal(p.current(),'street3')
-  assert.equal(p.run('panelId'),'street3')
-  const time=cueMap(p).live.find(cue=>cue.time>1).time
-  p.act('line','street3',String(time))
-  assert.ok(Math.abs(p.audio.currentTime-(end+time))<.001)
-  assertCue(p,time)
-  assert.equal(p.logs().filter(r=>r.done).length,2)
-  assert.equal(p.count(),1)
-})
+for(const [ep,titles] of [
+  ['tape',['倒帶舞王','格局打開','再來一首']],
+  ['street',['全車探戈','就剪一點點','聲控燈']]
+]){
+  test('direct '+ep+' EP link plays three songs in order with synced lyrics and working downloads',()=>{
+    const p=setup({current:'party1'},ep)
+    assert.equal(p.current(),ep+'1')
+    p.act('allplay')
+    for(const [i,title] of titles.entries()){
+      const id=ep+(i+1)
+      assert.equal(p.current(),id)
+      assert.equal(p.run('track.title'),title)
+      assert.equal(p.run('track.art'),'art/'+ep+'.jpg')
+      assert.equal(p.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a')
+      p.act('details',id)
+      assert.ok(p.get('panel').innerHTML.includes('href="audio/'+id+'.m4a"'))
+      p.act('lyrics',id)
+      assert.match(p.get('panel').innerHTML,/data-act="line"/)
+      assert.doesNotMatch(p.get('panel').innerHTML,/books[/]/)
+      assert.ok(p.run('wordVersion.times.length>0 && wordVersion.times.length===wordVersion.lyrics.length'))
+      assert.ok(p.run('wordVersion.times.every((t,i,a)=>t>=0 && t<wordVersion.len && (!i||t>a[i-1]))'))
+      p.act('close')
+      p.finish()
+    }
+    assert.equal(p.logs().filter(r=>r.done).length,3)
+    assert.equal(p.current(),ep+'1')
+  })
+  test(ep+' EP uses one mobile audio stream and follows lyrics across hidden chapter transitions',async()=>{
+    const p=setup({},ep,true)
+    p.act('allplay');await p.settle()
+    assert.deepEqual(p.requests,[1,2,3].map(i=>'audio/'+ep+i+'.m4a'))
+    assert.equal(p.run('chapters.ids.length'),3)
+    p.act('lyrics')
+    const end=p.run('chapters.starts[2]')
+    p.visibility(true)
+    p.jump(end+1)
+    p.visibility(false)
+    assert.equal(p.current(),ep+'3')
+    assert.equal(p.run('panelId'),ep+'3')
+    const time=cueMap(p).live.find(cue=>cue.time>1).time
+    p.act('line',ep+'3',String(time))
+    assert.ok(Math.abs(p.audio.currentTime-(end+time))<.001)
+    assertCue(p,time)
+    assert.equal(p.logs().filter(r=>r.done).length,2)
+    assert.equal(p.count(),1)
+  })
+}
 test('earlier Mandarin EP keeps its links, songs, cues and lyric book',()=>{
   const p=setup({},'home')
   const titles=['金耳環','別動，我來','一腳蹬']
