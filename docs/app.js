@@ -70,14 +70,17 @@ const featured=[...eps,...special]
 const newPages=[...eps,release,...(bonus.tracks.length?[bonus]:[]),...special]
 const albumKeys=['soran','dance','ring',...newPages.map(p=>p.key)]
 const albumPage=s=>s.record||(s.album==='誰點的？'?'ring':s.album==='我不會跳舞'?'dance':'soran')
-const requested=new URLSearchParams(location.search).get('album')
+const query=new URLSearchParams(location.search),requested=query.get('album')
 const entry=albumKeys.includes(requested)||['history','insights'].includes(requested)?requested:'home'
 const playlists=[...newPages,{key:'ring',name:'誰點的？',tracks:ids.filter(x=>byId[x].album==='誰點的？'),pic:'ring'},{key:'dance',name:'我不會跳舞',tracks:ids.filter(x=>byId[x].album==='我不會跳舞'),pic:'dance'},{key:'soran',name:'大驚小怪',tracks:ids.filter(x=>byId[x].album==='大驚小怪'),pic:'soran'},{key:'kpop',name:'韓流派對',tracks:ids.filter(x=>byId[x].kind==='韓語'),pic:'00'},{key:'midnight',name:'午夜慢聽',tracks:['one-turn','hold','rain','wish','think','red','later','phone','slower','after'],pic:'05'},{key:'costume',name:'古風戲腔',tracks:['rock','hairpin','knock','bridge'],pic:'12'}]
 let fav=read('fav',[]).filter(i=>byId[i]), hist=read('history',[]).filter(i=>byId[i]), custom=read('playlists',[]), picks=read('picks',{}),view=read('view','list')
 let page=entry,kind='全部',sort=0,q='',visible=[],current=playlists.find(p=>p.key===entry)?.tracks[0]||read('current',S[0].id),track=byId[current]||S[0],queue=ids.slice(),regular=ids.slice(),shuffle=false,repeat=read('repeat',1),started=false,busy=0,timer,didSeek=false,focusPanel='',panelId='',activeLine=-1
 if(![0,1,2].includes(repeat))repeat=1
 current=track.id
-const version=s=>s.versions[picks[s.id]]||s.versions[0], versionIdx=s=>s.versions.indexOf(version(s))
+// A direct link can audition a mix without writing over saved choices.
+const linkedMix=new Set(entry==='star'&&query.get('v')==='glow1'?eps.find(p=>p.key==='star').tracks:[])
+const version=s=>s.versions[linkedMix.has(s.id)?0:picks[s.id]]||s.versions[0], versionIdx=s=>s.versions.indexOf(version(s))
+function pickVersion(id,index){linkedMix.delete(id);picks[id]=index;save('picks',picks)}
 const group=()=>[...playlists,...custom].find(l=>l.key===page)
 const sortNames=['預設排序','歌名排序','時長由短到長','時長由長到短']
 const kinds=[['全部','全部'],['英語','英語'],['韓語','K-Pop'],['華語','華語'],['古風','古風'],['器樂','器樂']]
@@ -88,7 +91,7 @@ function nav(){
  $('lists').innerHTML=[...playlists,...custom].map(l=>`<button data-act="nav" data-id="${l.key}" class="playlist${page===l.key&&!q?' active':''}">${l.pic||l.tracks.length?'<img src="'+(l.pic?albumArt(l):byId[l.tracks[0]].art)+'" alt="">':'<i class="blank">'+ico('music')+'</i>'}<span>${e(l.name)}<small>${l.tracks.length} 首歌曲</small></span></button>`).join('')
 }
 function heart(id){let yes=fav.includes(id);return `<button class="ib heart ${yes?'yes':''}" data-act="fav" data-id="${id}" aria-label="${yes?'取消收藏':'加入收藏'} ${e(byId[id].title)}" title="${yes?'取消收藏':'加入收藏'}" aria-pressed="${yes}">${ico('heart',yes)}</button>`}
-function getSub(s){return versionIdx(s)?version(s).label:s.sub}
+function getSub(s){return s.record==='star'||versionIdx(s)?version(s).label:s.sub}
 function ti(s,tag=true){return `<div class="namebox"><div class="titlewrap"><span class="tracktitle"${s.kind==='英語'?' lang="en"':''}>${e(s.title)}</span>${tag&&s.mv&&!versionIdx(s)?'<button data-act="movie" class="mvtag" data-id="'+s.id+'" title="播放 MV">MV</button>':''}</div><span class="subtitle elip${tag?' mTime':''}" data-duration="${fmt(version(s).len)}">${e(getSub(s))}</span></div>`}
 const isPlaying=()=>loading?loading.auto:!A.paused&&!A.ended
 const openMenu=(id)=>btn('menu','more','更多選項 · '+byId[id].title,'ib more',id)
@@ -165,7 +168,7 @@ function replay(id,i){
  if(r&&r===journal.live&&r.id===id&&!sampler){toggle();return}
  configureQueue(visible,id)
  if(!r||r.id!==id){start(id);return}
- picks[id]=s.versions.findIndex(v=>v.url===r.url);save('picks',picks)
+ pickVersion(id,s.versions.findIndex(v=>v.url===r.url))
  const resume=!r.done&&!r.clip&&r.pos>1&&r.pos<r.len-1
  start(id,resume?r.pos:0,true,false,resume?r:null)
 }
@@ -1052,7 +1055,7 @@ function act(action,id,v,b){
  case 'additem':{let l=custom.find(l=>l.key===v);changeItem(l,id);closePanel();inform(l.tracks.includes(id)?'已加入「'+l.name+'」':'已從「'+l.name+'」移除');break}
  case 'removeitem':changeItem(group(),id);inform('已從清單移除');break
  case 'versions':popup(b,byId[id].versions.map((z,i)=>`<button data-act="pick" data-id="${id}" data-v="${i}" class="${i===versionIdx(byId[id])?'activeText':''}">${ico(i===versionIdx(byId[id])?'check':'play')}${e(z.label)}<b>${fmt(z.len)}</b></button>`).join(''));break
- case 'pick':picks[id]=+v;save('picks',picks);draw();configureQueue(visible,id,shuffle);start(id);break
+ case 'pick':pickVersion(id,+v);draw();configureQueue(visible,id,shuffle);start(id);break
  case 'menu':{
  const s=byId[id];let item=(a,i,t)=>pill(a,i,t,id,'')
  popup(b,item('details','album','歌曲資訊')+item('score','bars','歌曲吸引力')+(s.versions.length>1?item('versions','list','切換版本'):'')+(version(s).lyrics?.length?item('lyrics','mic','查看歌詞'):'')+(s.mv&&!versionIdx(s)?item('movie','movie','播放 MV'):'')+(s.hook?item('hook','play',s.record?'從精華聽':'從副歌聽'):'')+item('queuenext','queue','下一首播放')+item('add','add','加入播放清單')+(group()&&!group().pic&&!q?item('removeitem','trash','從清單移除'):'')+download(s));break
