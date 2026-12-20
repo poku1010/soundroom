@@ -1,6 +1,6 @@
 # Soundroom 原創音樂庫
 
-**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《散席以後》](https://poku1010.github.io/soundroom/?album=party)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
+**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《散席以後》](https://poku1010.github.io/soundroom/?album=party&v=gold2)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
 
 ## 散席以後
 
@@ -8,7 +8,7 @@
 
 | 曲序 | 歌名 | 音檔 |
 | --- | --- | --- |
-| 01 | 金耳環 | [收聽](https://poku1010.github.io/soundroom/audio/party1.m4a) |
+| 01 | 金耳環 | [收聽精修版](https://poku1010.github.io/soundroom/audio/party1.m4a?v=gold2) |
 | 02 | 別動，我來 | [收聽](https://poku1010.github.io/soundroom/audio/party2.m4a) |
 | 03 | 一腳蹬 | [收聽](https://poku1010.github.io/soundroom/audio/party3.m4a) |
 
