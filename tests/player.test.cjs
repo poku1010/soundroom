@@ -118,7 +118,7 @@ function setup(pre={},album='n01',phone=false,analytics=null,privacy={},endpoint
     src:{get:()=>loaded,set(url){
       t=0;loaded=url;ranges=[];pending=[];this.paused=true;this.ended=false;this.seeking=false
       this.error=null;this.currentSrc=new URL(url,location).href;this.readyState=0;this.duration=NaN
-      const ver=blobs.get(url)?.len?blobs.get(url):ctx.SONGS.flatMap(s=>s.versions).find(v=>new URL(v.url,location).href===new URL(blobs.get(url)||url,location).href)
+      const ver=blobs.get(url)?.len?blobs.get(url):ctx.SONGS.flatMap(s=>s.versions).find(v=>new URL(v.src||v.url,location).href===new URL(blobs.get(url)||url,location).href)
       assert.ok(ver,'known source '+url)
       pending.push(()=>{this.duration=ver.len;this.readyState=4;for(const e of ['durationchange','loadedmetadata','canplay'])this.emit(e)})
     }},
@@ -132,7 +132,7 @@ function setup(pre={},album='n01',phone=false,analytics=null,privacy={},endpoint
     ctx.navigator.maxTouchPoints=5
     ctx.Blob=OfflineBlob;ctx.AbortController=AbortController
     ctx.fetch=async(url,opts={})=>{
-      if(!/^audio\/[A-Za-z0-9_-]+\.m4a$/.test(url))return metrics(url,opts)
+      if(!/^audio\/[\w-]+\.m4a(?:\?v=[\w-]+)?$/.test(url))return metrics(url,opts)
       if(opts.signal?.aborted||blocked.has(url))throw Error('unavailable')
       requests.push(url)
       if(!cache.has(url))cache.set(url,fs.readFileSync(localFile(url,location)))
@@ -1025,6 +1025,7 @@ test('Pages code and all declared assets are present under the project path',()=
     localFile(song.art)
     for(const take of song.versions){
       assert.match(take.url,/^audio\/[\w-]+\.m4a$/)
+      if(take.src)assert.equal(localFile(take.src),localFile(take.url))
       movieOrAudio(take.url)
       audio.add(take.url)
     }
@@ -1126,7 +1127,7 @@ test('latest Mandarin EP is featured and separate from both K-pop collections',(
     const id='party'+(i+1)
     assert.equal(linked.current(),id)
     assert.equal(linked.run('track.title'),titles[i])
-    assert.equal(linked.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a')
+    assert.equal(linked.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a'+(i===0?'?v=gold2':''))
     linked.act('lyrics',id)
     assert.match(linked.get('panel').innerHTML,/data-act="line"/)
     linked.act('close')
@@ -1139,6 +1140,7 @@ test('background playback remuxes the Mandarin EP and updates tracks on return',
   const p=setup({},'party',true)
   p.act('allplay')
   await p.settle()
+  assert.deepEqual(p.requests,['audio/party1.m4a?v=gold2','audio/party2.m4a','audio/party3.m4a'])
   assert.equal(p.run('chapters.ids.length'),3)
   p.visibility(true)
   p.jump(p.run('chapters.starts[2]')+2)
@@ -1146,4 +1148,28 @@ test('background playback remuxes the Mandarin EP and updates tracks on return',
   assert.equal(p.current(),'party3')
   assert.equal(p.logs().filter(r=>r.done).length,2)
   assert.equal(p.count(),1)
+})
+test('remastered audio uses a fresh download and fallback URL, keeping prior listens and the analytics key',async()=>{
+  const url='audio/party1.m4a',src=url+'?v=gold2',db=await ramDb()
+  const old={id:'party1',url,ratio:1,done:true,at:1749999999999,len:93.134}
+  const p=setup({listens:[old]},'party',true,db.endpoint)
+  p.blocked.add(src)
+  p.act('allplay');await p.settle()
+  assert.equal(p.audio.currentSrc,pagesBase.href+src)
+  p.act('details','party1')
+  assert.ok(p.get('panel').innerHTML.includes('href="'+src+'"'))
+  p.playFor(32)
+  await p.run('audience.flush(true)');await p.settle()
+  assert.equal(p.logs().filter(r=>r.url===url).length,2)
+  assert.deepEqual(db.posts.map(row=>row.url),[url])
+  assert.deepEqual(db.errors,[])
+})
+test('legacy prefetch and native playback share the revisioned audio key',async()=>{
+  const p=setup({},'party'),src='audio/party1.m4a?v=gold2'
+  p.window.AbortController=AbortController
+  p.window.fetch=async url=>({status:200,headers:{get:()=>20000},blob:async()=>({type:'audio/mp4',size:20000,name:url})})
+  p.act('song','party3');p.playFor(p.audio.duration-10)
+  await p.settle();p.finish()
+  assert.equal(p.current(),'party1')
+  assert.equal(p.blobs.get(p.audio.src),src)
 })
