@@ -1,0 +1,8 @@
+import fs from 'node:fs'
+import vm from 'node:vm'
+const sandbox = vm.createContext({})
+sandbox.window=sandbox
+for(const file of ['music','dance','ring','night']) vm.runInContext(fs.readFileSync('./docs/'+file+'.js','utf8'),sandbox)
+const versions=Object.fromEntries(sandbox.SONGS.flatMap(s=>s.versions.filter(v=>!/試聽|對照/.test(v.label)).map(v=>[v.url,[s.id,Math.round(v.len*1000)]])))
+fs.writeFileSync('backend/countable.json',JSON.stringify(versions,null,1)+'\n')
+console.log(Object.keys(versions).length+' eligible versions')

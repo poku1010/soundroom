@@ -1,0 +1,13 @@
+* text=auto
+*.m4a binary
+*.mp4 binary
+*.pdf binary
+*.webp binary
+*.ttf binary
+*.py text eol=lf
+*.sh text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+
+docs/font/OFL.txt -text -diff

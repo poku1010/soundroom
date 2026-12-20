@@ -1,0 +1,894 @@
+{
+ "audio/nn01.m4a": [
+  "nn01",
+  91320
+ ],
+ "audio/nn02.m4a": [
+  "nn02",
+  87576
+ ],
+ "audio/nn03.m4a": [
+  "nn03",
+  81768
+ ],
+ "audio/nn04.m4a": [
+  "nn04",
+  91824
+ ],
+ "audio/nn05.m4a": [
+  "nn05",
+  82776
+ ],
+ "audio/nn06.m4a": [
+  "nn06",
+  90624
+ ],
+ "audio/nn07.m4a": [
+  "nn07",
+  87312
+ ],
+ "audio/nn08.m4a": [
+  "nn08",
+  94080
+ ],
+ "audio/nn09.m4a": [
+  "nn09",
+  90816
+ ],
+ "audio/nn10.m4a": [
+  "nn10",
+  85872
+ ],
+ "audio/nn11.m4a": [
+  "nn11",
+  95184
+ ],
+ "audio/nn12.m4a": [
+  "nn12",
+  86496
+ ],
+ "audio/nn13.m4a": [
+  "nn13",
+  82224
+ ],
+ "audio/nn14.m4a": [
+  "nn14",
+  95904
+ ],
+ "audio/nn15.m4a": [
+  "nn15",
+  91272
+ ],
+ "audio/nn16.m4a": [
+  "nn16",
+  89352
+ ],
+ "audio/nn17.m4a": [
+  "nn17",
+  80952
+ ],
+ "audio/nn18.m4a": [
+  "nn18",
+  95736
+ ],
+ "audio/nn19.m4a": [
+  "nn19",
+  92040
+ ],
+ "audio/nn20.m4a": [
+  "nn20",
+  83664
+ ],
+ "audio/nn21.m4a": [
+  "nn21",
+  83520
+ ],
+ "audio/nn22.m4a": [
+  "nn22",
+  93144
+ ],
+ "audio/nn23.m4a": [
+  "nn23",
+  92160
+ ],
+ "audio/nn24.m4a": [
+  "nn24",
+  82440
+ ],
+ "audio/nn25.m4a": [
+  "nn25",
+  93600
+ ],
+ "audio/nn26.m4a": [
+  "nn26",
+  86976
+ ],
+ "audio/nn27.m4a": [
+  "nn27",
+  90552
+ ],
+ "audio/nn28.m4a": [
+  "nn28",
+  91944
+ ],
+ "audio/nn29.m4a": [
+  "nn29",
+  85560
+ ],
+ "audio/nn30.m4a": [
+  "nn30",
+  94272
+ ],
+ "audio/nn31.m4a": [
+  "nn31",
+  91704
+ ],
+ "audio/nn32.m4a": [
+  "nn32",
+  95088
+ ],
+ "audio/nn33.m4a": [
+  "nn33",
+  84624
+ ],
+ "audio/nn34.m4a": [
+  "nn34",
+  89544
+ ],
+ "audio/nn35.m4a": [
+  "nn35",
+  93696
+ ],
+ "audio/nn36.m4a": [
+  "nn36",
+  93744
+ ],
+ "audio/nn37.m4a": [
+  "nn37",
+  89400
+ ],
+ "audio/nn38.m4a": [
+  "nn38",
+  93096
+ ],
+ "audio/nn39.m4a": [
+  "nn39",
+  95184
+ ],
+ "audio/nn40.m4a": [
+  "nn40",
+  84864
+ ],
+ "audio/nn41.m4a": [
+  "nn41",
+  89688
+ ],
+ "audio/nn42.m4a": [
+  "nn42",
+  100032
+ ],
+ "audio/nn43.m4a": [
+  "nn43",
+  85776
+ ],
+ "audio/nn44.m4a": [
+  "nn44",
+  87408
+ ],
+ "audio/nn45.m4a": [
+  "nn45",
+  91344
+ ],
+ "audio/nn46.m4a": [
+  "nn46",
+  88944
+ ],
+ "audio/nn47.m4a": [
+  "nn47",
+  87240
+ ],
+ "audio/nn48.m4a": [
+  "nn48",
+  97560
+ ],
+ "audio/nn49.m4a": [
+  "nn49",
+  91008
+ ],
+ "audio/nn50.m4a": [
+  "nn50",
+  83400
+ ],
+ "audio/nn51.m4a": [
+  "nn51",
+  91464
+ ],
+ "audio/nn52.m4a": [
+  "nn52",
+  90144
+ ],
+ "audio/nn53.m4a": [
+  "nn53",
+  95592
+ ],
+ "audio/nn54.m4a": [
+  "nn54",
+  95184
+ ],
+ "audio/nn55.m4a": [
+  "nn55",
+  87984
+ ],
+ "audio/nn56.m4a": [
+  "nn56",
+  87744
+ ],
+ "audio/nn57.m4a": [
+  "nn57",
+  79824
+ ],
+ "audio/nn58.m4a": [
+  "nn58",
+  89736
+ ],
+ "audio/nn59.m4a": [
+  "nn59",
+  89784
+ ],
+ "audio/nn60.m4a": [
+  "nn60",
+  92256
+ ],
+ "audio/nn61.m4a": [
+  "nn61",
+  84120
+ ],
+ "audio/nn62.m4a": [
+  "nn62",
+  84600
+ ],
+ "audio/nn63.m4a": [
+  "nn63",
+  91224
+ ],
+ "audio/nn64.m4a": [
+  "nn64",
+  82032
+ ],
+ "audio/nn65.m4a": [
+  "nn65",
+  76032
+ ],
+ "audio/nn66.m4a": [
+  "nn66",
+  83040
+ ],
+ "audio/nn67.m4a": [
+  "nn67",
+  77040
+ ],
+ "audio/nn68.m4a": [
+  "nn68",
+  84024
+ ],
+ "audio/nn69.m4a": [
+  "nn69",
+  78024
+ ],
+ "audio/nn70.m4a": [
+  "nn70",
+  85032
+ ],
+ "audio/nn71.m4a": [
+  "nn71",
+  79032
+ ],
+ "audio/nn72.m4a": [
+  "nn72",
+  86040
+ ],
+ "audio/nn73.m4a": [
+  "nn73",
+  80040
+ ],
+ "audio/nn74.m4a": [
+  "nn74",
+  87024
+ ],
+ "audio/nn75.m4a": [
+  "nn75",
+  81024
+ ],
+ "audio/nn76.m4a": [
+  "nn76",
+  88032
+ ],
+ "audio/nn77.m4a": [
+  "nn77",
+  82032
+ ],
+ "audio/nn78.m4a": [
+  "nn78",
+  76032
+ ],
+ "audio/nn79.m4a": [
+  "nn79",
+  83040
+ ],
+ "audio/nn80.m4a": [
+  "nn80",
+  77040
+ ],
+ "audio/nn81.m4a": [
+  "nn81",
+  84024
+ ],
+ "audio/nn82.m4a": [
+  "nn82",
+  78024
+ ],
+ "audio/nn83.m4a": [
+  "nn83",
+  85032
+ ],
+ "audio/nn84.m4a": [
+  "nn84",
+  79032
+ ],
+ "audio/nn85.m4a": [
+  "nn85",
+  86040
+ ],
+ "audio/nn86.m4a": [
+  "nn86",
+  80040
+ ],
+ "audio/nn87.m4a": [
+  "nn87",
+  87024
+ ],
+ "audio/nn88.m4a": [
+  "nn88",
+  81024
+ ],
+ "audio/nn89.m4a": [
+  "nn89",
+  88032
+ ],
+ "audio/nn90.m4a": [
+  "nn90",
+  82032
+ ],
+ "audio/nn91.m4a": [
+  "nn91",
+  76032
+ ],
+ "audio/nn92.m4a": [
+  "nn92",
+  83040
+ ],
+ "audio/nn93.m4a": [
+  "nn93",
+  77040
+ ],
+ "audio/nn94.m4a": [
+  "nn94",
+  84024
+ ],
+ "audio/nn95.m4a": [
+  "nn95",
+  78024
+ ],
+ "audio/nn96.m4a": [
+  "nn96",
+  85032
+ ],
+ "audio/nn97.m4a": [
+  "nn97",
+  79032
+ ],
+ "audio/nn98.m4a": [
+  "nn98",
+  86040
+ ],
+ "audio/nn99.m4a": [
+  "nn99",
+  80040
+ ],
+ "audio/nn100.m4a": [
+  "nn100",
+  87024
+ ],
+ "audio/nn101.m4a": [
+  "nn101",
+  81024
+ ],
+ "audio/nn102.m4a": [
+  "nn102",
+  88032
+ ],
+ "audio/nn103.m4a": [
+  "nn103",
+  82032
+ ],
+ "audio/nn104.m4a": [
+  "nn104",
+  76032
+ ],
+ "audio/nn105.m4a": [
+  "nn105",
+  83040
+ ],
+ "audio/nn106.m4a": [
+  "nn106",
+  77040
+ ],
+ "audio/nn107.m4a": [
+  "nn107",
+  84024
+ ],
+ "audio/nn108.m4a": [
+  "nn108",
+  78024
+ ],
+ "audio/nn109.m4a": [
+  "nn109",
+  85032
+ ],
+ "audio/nn110.m4a": [
+  "nn110",
+  79032
+ ],
+ "audio/nn111.m4a": [
+  "nn111",
+  86040
+ ],
+ "audio/nn112.m4a": [
+  "nn112",
+  80040
+ ],
+ "audio/nn113.m4a": [
+  "nn113",
+  87024
+ ],
+ "audio/nn114.m4a": [
+  "nn114",
+  81024
+ ],
+ "audio/nn115.m4a": [
+  "nn115",
+  88032
+ ],
+ "audio/nn116.m4a": [
+  "nn116",
+  82032
+ ],
+ "audio/nn117.m4a": [
+  "nn117",
+  76032
+ ],
+ "audio/nn118.m4a": [
+  "nn118",
+  83040
+ ],
+ "audio/nn119.m4a": [
+  "nn119",
+  77040
+ ],
+ "audio/nn120.m4a": [
+  "nn120",
+  84024
+ ],
+ "audio/nn121.m4a": [
+  "nn121",
+  78024
+ ],
+ "audio/nn122.m4a": [
+  "nn122",
+  85032
+ ],
+ "audio/nn123.m4a": [
+  "nn123",
+  79032
+ ],
+ "audio/nn124.m4a": [
+  "nn124",
+  86040
+ ],
+ "audio/nn125.m4a": [
+  "nn125",
+  80040
+ ],
+ "audio/nn126.m4a": [
+  "nn126",
+  87024
+ ],
+ "audio/nn127.m4a": [
+  "nn127",
+  81024
+ ],
+ "audio/nn128.m4a": [
+  "nn128",
+  88032
+ ],
+ "audio/nn129.m4a": [
+  "nn129",
+  82032
+ ],
+ "audio/nn130.m4a": [
+  "nn130",
+  76032
+ ],
+ "audio/nn131.m4a": [
+  "nn131",
+  83040
+ ],
+ "audio/nn132.m4a": [
+  "nn132",
+  77040
+ ],
+ "audio/nn133.m4a": [
+  "nn133",
+  84024
+ ],
+ "audio/nn134.m4a": [
+  "nn134",
+  78024
+ ],
+ "audio/nn135.m4a": [
+  "nn135",
+  85032
+ ],
+ "audio/nn136.m4a": [
+  "nn136",
+  79032
+ ],
+ "audio/nn137.m4a": [
+  "nn137",
+  86040
+ ],
+ "audio/nn138.m4a": [
+  "nn138",
+  80040
+ ],
+ "audio/nn139.m4a": [
+  "nn139",
+  87024
+ ],
+ "audio/nn140.m4a": [
+  "nn140",
+  81024
+ ],
+ "audio/nn141.m4a": [
+  "nn141",
+  88032
+ ],
+ "audio/nn142.m4a": [
+  "nn142",
+  82032
+ ],
+ "audio/nn143.m4a": [
+  "nn143",
+  76032
+ ],
+ "audio/nn144.m4a": [
+  "nn144",
+  83040
+ ],
+ "audio/r01.m4a": [
+  "r01",
+  107856
+ ],
+ "audio/r02.m4a": [
+  "r02",
+  110136
+ ],
+ "audio/r03.m4a": [
+  "r03",
+  101952
+ ],
+ "audio/r04.m4a": [
+  "r04",
+  104640
+ ],
+ "audio/r05.m4a": [
+  "r05",
+  109128
+ ],
+ "audio/r06.m4a": [
+  "r06",
+  115104
+ ],
+ "audio/r07.m4a": [
+  "r07",
+  97776
+ ],
+ "audio/r08.m4a": [
+  "r08",
+  113448
+ ],
+ "audio/r09.m4a": [
+  "r09",
+  118920
+ ],
+ "audio/d01.m4a": [
+  "d01",
+  97032
+ ],
+ "audio/d02.m4a": [
+  "d02",
+  103536
+ ],
+ "audio/d03.m4a": [
+  "d03",
+  95928
+ ],
+ "audio/d04.m4a": [
+  "d04",
+  106536
+ ],
+ "audio/d05.m4a": [
+  "d05",
+  121584
+ ],
+ "audio/d06.m4a": [
+  "d06",
+  115536
+ ],
+ "audio/d07.m4a": [
+  "d07",
+  92832
+ ],
+ "audio/d08.m4a": [
+  "d08",
+  112776
+ ],
+ "audio/d09.m4a": [
+  "d09",
+  118560
+ ],
+ "audio/cheese.m4a": [
+  "cheese",
+  118700
+ ],
+ "audio/door.m4a": [
+  "door",
+  112390
+ ],
+ "audio/fortune.m4a": [
+  "fortune",
+  77320
+ ],
+ "audio/fortune-1.m4a": [
+  "fortune",
+  88630
+ ],
+ "audio/fortune-3.m4a": [
+  "fortune",
+  18490
+ ],
+ "audio/one-turn.m4a": [
+  "one-turn",
+  210310
+ ],
+ "audio/one-turn-1.m4a": [
+  "one-turn",
+  210310
+ ],
+ "audio/one-turn-2.m4a": [
+  "one-turn",
+  210310
+ ],
+ "audio/one-turn-3.m4a": [
+  "one-turn",
+  210310
+ ],
+ "audio/one-turn-4.m4a": [
+  "one-turn",
+  140380
+ ],
+ "audio/rock.m4a": [
+  "rock",
+  223290
+ ],
+ "audio/rock-1.m4a": [
+  "rock",
+  49530
+ ],
+ "audio/rock-2.m4a": [
+  "rock",
+  198950
+ ],
+ "audio/rock-3.m4a": [
+  "rock",
+  223290
+ ],
+ "audio/rock-4.m4a": [
+  "rock",
+  198950
+ ],
+ "audio/rain.m4a": [
+  "rain",
+  182200
+ ],
+ "audio/rain-1.m4a": [
+  "rain",
+  182200
+ ],
+ "audio/hold.m4a": [
+  "hold",
+  161540
+ ],
+ "audio/three.m4a": [
+  "three",
+  163290
+ ],
+ "audio/s01.m4a": [
+  "s01",
+  100870
+ ],
+ "audio/s02.m4a": [
+  "s02",
+  100900
+ ],
+ "audio/s03.m4a": [
+  "s03",
+  106080
+ ],
+ "audio/s04.m4a": [
+  "s04",
+  103970
+ ],
+ "audio/s05.m4a": [
+  "s05",
+  99170
+ ],
+ "audio/s06.m4a": [
+  "s06",
+  108580
+ ],
+ "audio/s07.m4a": [
+  "s07",
+  93380
+ ],
+ "audio/s08.m4a": [
+  "s08",
+  93820
+ ],
+ "audio/s09.m4a": [
+  "s09",
+  127940
+ ],
+ "audio/sign.m4a": [
+  "sign",
+  122440
+ ],
+ "audio/wait.m4a": [
+  "wait",
+  99160
+ ],
+ "audio/bite.m4a": [
+  "bite",
+  152530
+ ],
+ "audio/later.m4a": [
+  "later",
+  168910
+ ],
+ "audio/later-1.m4a": [
+  "later",
+  182260
+ ],
+ "audio/embrace.m4a": [
+  "embrace",
+  180040
+ ],
+ "audio/embrace-1.m4a": [
+  "embrace",
+  179980
+ ],
+ "audio/embrace-2.m4a": [
+  "embrace",
+  114790
+ ],
+ "audio/race.m4a": [
+  "race",
+  170840
+ ],
+ "audio/race-1.m4a": [
+  "race",
+  113690
+ ],
+ "audio/think.m4a": [
+  "think",
+  152760
+ ],
+ "audio/phone.m4a": [
+  "phone",
+  209680
+ ],
+ "audio/phone-1.m4a": [
+  "phone",
+  209680
+ ],
+ "audio/slower.m4a": [
+  "slower",
+  36550
+ ],
+ "audio/slower-1.m4a": [
+  "slower",
+  36550
+ ],
+ "audio/red.m4a": [
+  "red",
+  161460
+ ],
+ "audio/red-1.m4a": [
+  "red",
+  161460
+ ],
+ "audio/wish.m4a": [
+  "wish",
+  172540
+ ],
+ "audio/wish-1.m4a": [
+  "wish",
+  172540
+ ],
+ "audio/wish-2.m4a": [
+  "wish",
+  172540
+ ],
+ "audio/wish-3.m4a": [
+  "wish",
+  172540
+ ],
+ "audio/redmore.m4a": [
+  "redmore",
+  205400
+ ],
+ "audio/redmore-1.m4a": [
+  "redmore",
+  205400
+ ],
+ "audio/redmore-2.m4a": [
+  "redmore",
+  205400
+ ],
+ "audio/hairpin.m4a": [
+  "hairpin",
+  206450
+ ],
+ "audio/hairpin-1.m4a": [
+  "hairpin",
+  192030
+ ],
+ "audio/hairpin-2.m4a": [
+  "hairpin",
+  192030
+ ],
+ "audio/knock.m4a": [
+  "knock",
+  242060
+ ],
+ "audio/knock-1.m4a": [
+  "knock",
+  254050
+ ],
+ "audio/knock-2.m4a": [
+  "knock",
+  254050
+ ],
+ "audio/bridge.m4a": [
+  "bridge",
+  195240
+ ],
+ "audio/bridge-1.m4a": [
+  "bridge",
+  195240
+ ],
+ "audio/after.m4a": [
+  "after",
+  156550
+ ]
+}

@@ -1,0 +1,13 @@
+name = "soundroom-listens"
+main = "worker.mjs"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[vars]
+# Use the canonical HTTPS origin only, without a trailing slash or repository path.
+FRONTEND_ORIGIN = "https://your-account.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soundroom-listens"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

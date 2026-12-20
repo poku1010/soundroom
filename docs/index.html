@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101015"><meta name="robots" content="noindex,nofollow">
+<title>Soundroom · 原創音樂庫</title>
+<link rel="icon" href="mark.svg"><link rel="preload" href="art/sky.webp" as="image">
+<link rel="stylesheet" href="style.css?v=listen16">
+<link rel="stylesheet" href="player.css?v=sync19">
+</head><body>
+<div class="mobiletop"><button data-act="hamb" aria-label="選單" class="ib" data-icon="hamb"></button><button class="brand" data-act="home"><img alt="" src="mark.svg">Soundroom</button><button data-act="search" aria-label="搜尋" class="ib" data-icon="search"></button></div>
+<div id="dimmer" data-act="hamb"></div>
+<aside id="side">
+<button class="brand" data-act="home"><img alt="" src="mark.svg">Soundroom</button>
+<label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" placeholder="搜尋歌曲、歌詞" aria-label="搜尋歌曲、歌詞"><kbd>/</kbd></label>
+<nav id="sections" aria-label="音樂分類"></nav>
+<div class="separate"></div>
+<div class="sidelabel">播放清單<button class="ib" data-act="create" aria-label="新增播放清單" title="新增播放清單" data-icon="plus"></button></div>
+<nav id="lists" aria-label="播放清單"></nav>
+<div class="sidefoot"><button class="sbmenu" data-act="sharing">收聽統計設定<i data-icon="bars"></i></button><button class="sbmenu" data-act="info">關於音樂庫<i data-icon="info"></i></button></div>
+</aside>
+<main id="main">
+<aside id="sharingNote" hidden><span>播放時會匿名統計實聽比例、完播、切歌和重播。個人紀錄只留在這個瀏覽器。</span><div><button data-act="stopSharing">不參與</button><button data-act="acceptSharing">知道了</button></div></aside>
+<header id="hero"></header>
+<div id="shelf"></div><div id="tools"></div>
+<div id="collection"></div>
+</main>
+<audio id="audio" preload="none" playsinline></audio>
+<div id="overlay" hidden></div><section id="panel" hidden role="dialog" aria-modal="true"></section>
+<div id="loadingSongs" hidden role="status"></div>
+<button id="reconnect" data-act="reconnect" hidden></button>
+<aside id="scan" hidden></aside><footer id="player" aria-label="播放控制">
+<div id="now"></div>
+<div class="transport"><div class="buttons">
+<button data-act="shuffle" class="ib desk" id="shuffle" aria-label="隨機播放" title="隨機播放" data-icon="shuffle"></button>
+<button data-act="prev" class="ib" aria-label="上一首" title="上一首" data-icon="prev"></button>
+<button data-act="play" class="ib play" id="play" aria-label="播放" title="播放" data-icon="play"></button>
+<button data-act="next" class="ib" aria-label="下一首" title="下一首" data-icon="next"></button>
+<button data-act="repeat" class="ib desk" id="repeat" aria-label="循環播放" title="循環播放" data-icon="repeat"></button>
+</div><div class="timeline"><span id="current">0:00</span><input type="range" step=".01" min="0" value="0" max="100" id="seek" aria-label="播放進度"><span id="duration"></span></div></div>
+<div class="rightcontrols">
+<button class="ib" id="lyricsKey" data-act="lyrics" title="歌詞" aria-label="歌詞" aria-expanded="false"><i data-icon="mic"></i><span>歌詞</span></button>
+<button class="ib" data-act="queue" title="播放佇列" aria-label="播放佇列" data-icon="queue"></button>
+<span class="vline desk"></span><button id="mute" class="ib desk" data-act="mute" aria-label="靜音" title="靜音" data-icon="volume"></button>
+<input class="desk" type="range" step=".01" id="volume" min="0" max="1" value=".8" aria-label="音量">
+</div>
+</footer>
+<div id="popup" role="dialog" hidden></div><div id="notice" role="status"></div>
+<script src="music.js?v=cut144"></script><script src="dance.js?v=cut144"></script><script src="ring.js?v=cut144"></script><script src="night.js?v=cut144"></script>
+<script src="cues.js?v=sync19"></script><script src="listening.js?v=listen18"></script>
+<script src="bundle.js?v=listen17"></script><script src="stream.js?v=listen17"></script><script src="score.js?v=listen18"></script>
+<script src="config.js"></script><script src="audience.js?v=pages1"></script><script src="app.js?v=pages1"></script>
+</body></html>

@@ -1,0 +1,208 @@
+/* Transport and queue */
+#lyricsKey i { display:flex }
+#lyricsKey span { display:none }
+#lyricsKey[aria-expanded=true] { color:var(--lilac); background:#bd9fff1f }
+#reconnect {
+ position:fixed; bottom:calc(var(--ph) + 16px); left:50%; transform:translateX(-50%); z-index:52;
+ max-width:92vw; white-space:normal; text-align:center; font-size:14px; font-weight:650;
+ border-radius:23px; padding:12px 19px; color:#21142c; background:#e7dafe; box-shadow:0 6px 26px #0006
+}
+#reconnect:active { transform:translateX(-50%) scale(.98) }
+#player .ib { touch-action:manipulation }
+#panel { padding-top:env(safe-area-inset-top,0px) }
+#panel .panelhead { flex:none }
+#panel .panelbody { min-height:0 }
+#panel .qcontrols { position:sticky; top:-1px; z-index:1; background:#19191f; padding:7px 0 }
+
+/* Listening history */
+.historyNote { color:#aaa7ba; line-height:1.65; font-size:13px; margin:18px 0 -6px; max-width:730px }
+.entry,.historyPlay { display:flex; align-items:center; min-width:0 }
+.entry { gap:10px; padding:0 12px; border-bottom:1px solid var(--stroke) }
+.entry:hover { background:#ffffff06; border-radius:10px }
+.historyPlay { flex:1; gap:16px; padding:16px 0; position:relative; text-align:left }
+.entryArt { flex:none; position:relative; width:52px; height:52px; border-radius:8px; overflow:hidden; background:#1e1d27 }
+.entryArt img { width:100%; height:100%; object-fit:cover; opacity:.72 }
+.entryArt svg { width:18px; height:18px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); filter:drop-shadow(0 1px 6px #0009) }
+.entryName { flex:1; min-width:0 }
+.entryName strong,.entryName small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.entryName strong { font-size:16px; font-weight:600 }
+.entry small { display:block; line-height:1.6; color:#aba9be; font-variant-numeric:tabular-nums; margin-top:3px; font-size:13px }
+.entryStatus { text-align:right }
+.entryStatus strong { font-size:14px; color:#cdadff; font-weight:550 }
+.heardBar { position:absolute; bottom:9px; right:0; left:68px; height:3px; background:#ffffff12; border-radius:5px; overflow:hidden }
+.heardBar i { display:block; height:100%; background:#ba98f3; border-radius:5px }
+.finished .entryStatus strong { color:#8edfc1 }
+.finished .heardBar i { background:#79c5ad }
+.moreHistory { display:flex; margin:24px auto }
+
+/* Synchronized lyrics */
+#panel.words { isolation:isolate; overflow:hidden; background:#171522; border:0 }
+#panel.words::before { content:''; position:absolute; z-index:-1; inset:-50px; background:var(--sleeve-art) center/cover; filter:blur(50px); opacity:.21; pointer-events:none }
+.words .panelhead { border:0; padding-bottom:6px; gap:9px }
+.words .panelhead h2 { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#fullWords { flex:none; margin-left:auto; color:#e4d9ff; border:1px solid #ffffff33; border-radius:22px; min-height:36px; padding:0 13px; font-size:13px }
+#fullWords[aria-pressed=true] { background:#e5d5ff; color:#241a33 }
+.words:not(.showAllWords) .unplaced { display:none }
+.words .unplaced.note { margin:30px 0 -18px; color:#e4d9ff; font-size:13px; line-height:1.6 }
+.words.showAllWords .lyricline.unplaced { color:#b1a7bd; font-weight:400; opacity:.78 }
+.words.showAllWords .lines { padding-top:36px }
+.wordInfo,.songInfo,.adjust { display:flex; align-items:center }
+.wordInfo { flex:none; justify-content:space-between; gap:10px; padding:6px 21px 14px; border-bottom:1px solid #ffffff12 }
+.songInfo { min-width:0; gap:10px; color:#f0ebfc; font-size:14px; text-align:left; justify-content:flex-start }
+.songInfo img { width:44px; height:44px; border-radius:7px }
+.songInfo span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.songInfo small { display:block; font-size:12px; color:#cbc6d9; margin-top:3px; white-space:normal; line-height:1.45 }
+.adjust { flex:none; border:1px solid #ffffff23; background:#0e0d1726; color:#ede6ff; border-radius:21px; font-size:12px; font-variant-numeric:tabular-nums }
+.adjust button { min-height:37px; min-width:49px }
+.adjust .step { min-width:36px; color:#f2e8ff; font-size:18px; font-weight:500 }
+.words #lyricbody { flex:1; padding:0 22px; mask-image:linear-gradient(transparent,#000 7%,#000 92%,transparent); -webkit-mask-image:linear-gradient(transparent,#000 7%,#000 92%,transparent) }
+.words .lines { padding:clamp(28px,12vh,130px) 0 max(50vh,150px); padding-bottom:max(50dvh,150px) }
+.words #lyricbody p.dim { margin:40px 0; font-size:16px; color:#ddd6e9 }
+.words .lyricline {
+ position:relative; color:#cac6d4; font-size:clamp(20px,5.6vw,23px); font-weight:650; letter-spacing:-.015em;
+ line-height:1.46; margin:0; padding:13px 2px; white-space:normal; overflow-wrap:anywhere; transition:color .07s
+}
+.words .lyricline small { font-size:16px; line-height:1.5; margin:4px 0 0; color:#b7b0c4; font-weight:450; letter-spacing:.01em }
+.words .lyricline.on { color:#fff; text-shadow:0 0 24px #be98ff66; transition:none }
+.words .lyricline.on small { color:#e1caff; font-weight:600 }
+.words .lyricline.on::before {
+ content:''; position:absolute; inset:15px auto 15px -12px; width:3px; border-radius:4px; background:#d0aaff; box-shadow:0 0 12px #ae80ff75
+}
+@media(hover:hover){ .words .lyricline:hover {color:#fff} }
+@media(hover:none){ .words .lyricline:not(.on):hover {color:#cac6d4} }
+.verseBreak { height:16px }
+#backToLine {
+ position:absolute; bottom:15px; right:18px; font-size:14px; font-weight:650; padding:11px 16px; border-radius:24px;
+ box-shadow:0 3px 18px #10071c4a; color:#201432; background:#e5d5ff
+}
+#backToLine svg { width:17px; height:17px }
+@media (max-width:824px){
+ #lyricsKey i { display:none }
+ #lyricsKey span { display:inline; font-size:14px; font-weight:600 }
+ #lyricsKey { width:41px; border-radius:10px }
+ #seek { height:22px; touch-action:pan-y }
+ #player .timeline { top:-11px }
+ #seek::-webkit-slider-thumb { opacity:1; width:10px; height:10px; margin-top:-3px }
+ .rightcontrols { gap:0 }
+ .rightcontrols .ib,.buttons .ib:not(.desk) { min-height:40px }
+ .buttons .ib.play { width:40px; height:40px }
+ .words .panelhead { padding-top:15px }
+}
+@media (max-width:620px){
+ #player { grid-template-columns:minmax(0,1fr) auto auto; gap:3px; padding-left:11px; padding-right:6px }
+ #now .trackmain { flex:1; gap:8px; overflow:hidden }
+ #now img { flex:none; width:40px; height:40px }
+ .buttons .ib:not(.play):not(.desk) { width:34px }
+ .buttons .ib.play { margin:0 1px }
+ .entry { padding:0; gap:2px }
+ .entry .more { width:28px }
+ .historyPlay { gap:10px }
+ .entryArt { width:44px; height:44px }
+ .entryName strong { font-size:15px }
+ .entryStatus strong { font-size:13px }
+ .entry small { font-size:12px }
+ .heardBar { left:54px }
+ #hero.historyHero .summary { gap:7px; font-size:13px; letter-spacing:0 }
+ .historyNote { font-size:12.5px }
+ #tools .flat[data-act=clearhist] { font-size:13px; color:#b4abc8 }
+}
+@media (max-width:370px){
+ #now img { display:none }
+ #player { padding-left:10px; padding-right:3px; gap:1px }
+ .wordInfo { padding:6px 14px 12px }
+ .songInfo img { display:none }
+ .entryArt { width:36px; height:36px }
+ .heardBar { left:46px }
+ .entry small { font-size:11px }
+ #hero.historyHero { padding:20px 14px }
+}
+@media (max-height:500px){
+ #panel.words .panelhead { padding:3px 13px }
+ #panel.words .panelhead h2 { font-size:16px }
+ .wordInfo { padding:0 14px 4px }
+ .songInfo img { display:none }
+ .words .lyricline { font-size:17px; padding:5px 0 }
+ .words .lyricline small { font-size:14px }
+}
+#loadingSongs {
+ position:fixed; bottom:calc(var(--ph) + 14px); left:50%; transform:translateX(-50%); z-index:48;
+ border-radius:20px; padding:8px 15px; color:#e4d5ff; background:#2c243eea; font-size:13px; pointer-events:none; white-space:nowrap
+}
+.bgMode { width:100%; justify-content:space-between; padding:4px 0 16px; border-bottom:1px solid var(--stroke); margin:0 0 10px; font-size:15px; text-align:left }
+.bgMode small { display:block; white-space:normal; color:#b6b2c8; font-size:12px; margin-top:5px }
+.bgMode i { width:42px; flex:none; height:24px; border-radius:14px; padding:3px; background:#535260 }
+.bgMode i:after { content:''; display:block; width:18px; height:18px; border-radius:50%; background:#fff }
+.bgMode[aria-pressed=true] i { background:#b595fb }
+.bgMode[aria-pressed=true] i:after { margin-left:18px; background:#261539 }
+.fromHistory { margin-top:14px }
+.fromHistory svg { width:17px }
+.scoreHero+.shelf { margin-top:0 }
+.scopeLine,.scoreHeading,.scoreIntro,.rankRow,.barRow { display:flex; align-items:center; gap:12px }
+.scopeLine { justify-content:space-between; color:#cecbda; font-size:14px; margin:22px 0 10px }
+.scopeLine select { color:#e3d6fa; font:inherit; background:#22212c; border:1px solid var(--stroke); padding:7px 10px; border-radius:11px }
+.scoringNotes summary,.remaining summary { cursor:pointer; color:#d5bafa; font-size:14px; padding:6px 0 }
+.scoringNotes p,.panelbody .scoringNotes p,.noScores { font-size:13px; color:#b2b0c2; line-height:1.7; margin:8px 0; max-width:780px }
+.scoreHeading { font-size:16px; margin:22px 0 5px; color:#faf8fc }
+.scoreHeading small,.rankRow small,.rankVal small,.scoreIntro small,.scoreNumbers small { display:block; font-size:12px; color:#b5b1c4; font-weight:400 }
+.rankRow { width:100%; text-align:left; padding:15px 9px 15px 0; justify-content:flex-start; border-bottom:1px solid var(--stroke) }
+.rankRow:hover { background:#ffffff07 }
+.rankRow img { width:48px; height:48px; border-radius:9px }
+.place { width:32px; color:#baaccd; font-size:13px; font-variant-numeric:tabular-nums; text-align:center }
+.rankTitle,.scoreIntro>div:first-of-type { flex:1; min-width:0 }
+.rankTitle strong,.rankTitle small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600 }
+.rankTitle small { margin-top:4px; font-weight:400 }
+.rankVal { text-align:right; font-size:21px; font-weight:650; font-variant-numeric:tabular-nums; color:#d7bdff }
+.rankVal small { margin-top:2px }
+.scoreMeter { display:block; background:#ffffff12; height:4px; border-radius:6px; margin-top:8px; max-width:530px }
+.scoreMeter i { display:block; height:100%; border-radius:inherit; background:linear-gradient(95deg,#9e8ce5,#cfabff) }
+.remaining { margin:20px 0 }
+.remaining summary { font-size:15px; padding:12px 0 }
+.scoreIntro { margin:0 0 18px }
+.scoreIntro img { width:62px; height:62px; border-radius:12px }
+.scoreIntro h2 { font-size:20px; line-height:1.35; margin:0 0 6px }
+.scoreNumbers { display:grid; grid-template-columns:repeat(4,1fr); padding:17px 0; border-block:1px solid var(--stroke); text-align:center }
+.scoreNumbers strong { font-size:18px; color:#ecdefd; display:block; margin-bottom:4px }
+.barRow { font-size:14px; font-variant-numeric:tabular-nums; padding:7px 0 }
+.barRow>span:first-child { min-width:72px; color:#c5c2ce }
+.barRow .scoreMeter { flex:1; margin:0; height:8px }
+.barRow strong { min-width:42px; text-align:right }
+.barRow+.dim { padding-top:11px }
+.scoringNotes+.actions { margin-top:22px }
+@media(max-width:620px){
+ .rankRow { gap:9px; padding-right:0 }
+ .rankRow img { width:40px; height:40px }
+ .place { width:18px; font-size:12px }
+ .rankVal { font-size:19px }
+ .rankTitle small { font-size:11px }
+ .scoreIntro h2 { font-size:18px }
+}
+@media(max-width:370px){
+ .rankRow img { display:none }
+ .scopeLine { font-size:13px }
+ .scoreNumbers small,.rankVal small { font-size:11px }
+ #hero.historyHero .actions button { padding-inline:13px }
+}
+#sharingNote { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; margin:0 0 16px; border-radius:15px; border:1px solid #c5a7ff2c; background:#221e31; color:#dfd9ed; line-height:1.55; font-size:14px }
+#sharingNote div,.audienceTabs { display:flex; align-items:center; gap:5px }
+#sharingNote button,.audienceTabs button { min-height:36px; padding:0 14px; border-radius:18px; color:#dfd4f4; font-weight:600; font-size:14px }
+#sharingNote button { border:1px solid #ffffff25 }
+#sharingNote button:last-child,.audienceTabs [aria-pressed=true] { color:#20172d; background:#d5bcff }
+.audienceTabs { padding:4px; background:#22202c; border-radius:23px }
+.audienceTabs button { padding:0 20px }
+.scopeLine { margin-bottom:12px }
+.reportLine { display:flex; flex-wrap:wrap; align-items:flex-start; gap:4px 12px; justify-content:space-between; font-size:14px; line-height:1.5; color:#c1bdcd }
+.reportLine span,.reportLine button { display:inline-flex; align-items:center; min-height:34px }
+.reportLine button { color:#d1baf6; gap:5px; font-size:14px }
+.reportLine svg { width:15px; height:15px }
+.reportLine .scoringNotes[open] { width:100% }
+.reportLine .scoringNotes p { font-size:14px }
+#side .sidefoot button { font-size:14px; height:39px }
+@media(max-width:720px){
+ #sharingNote { flex-wrap:wrap; gap:9px; padding:12px 14px }
+ #sharingNote div { width:100%; justify-content:flex-end; gap:9px }
+ .reportLine,.reportLine button { font-size:13px }
+}
+@media(max-width:365px){
+ .audienceTabs button { padding:0 15px }
+ .reportLine { gap:0 5px }
+}

@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+.wrangler/
+node_modules/
+.env
+.env.*
+.dev.vars*
+backend/wrangler.toml
+*.sqlite*
+*.db
+__pycache__/
+*.pyc
+*.zip
+*.log
