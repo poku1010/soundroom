@@ -926,5 +926,17 @@
  "audio/tape3.m4a": [
   "tape3",
   118437
+ ],
+ "audio/snow1.m4a": [
+  "snow1",
+  89300
+ ],
+ "audio/snow2.m4a": [
+  "snow2",
+  85884
+ ],
+ "audio/snow3.m4a": [
+  "snow3",
+  98185
  ]
 }
