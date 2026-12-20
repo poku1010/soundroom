@@ -1,7 +1,7 @@
 {
   ".gitattributes": "730783f310956b05cb9649cb4fceadd0b280c4e3b246a44a9bbffaf501db6ab5",
   ".gitignore": "622fe55144332cf4afea7af9479f797182a1ffd30a349c68b1544511990c1b59",
-  "README.md": "7a4c92b1e0e9926c90562b63e53b1a6edbe0ff3a759e8844584833e6c59fceba",
+  "README.md": "5ebbe611909cecbf19b216d9c3f5478c752ed038412009cdf9d1d6289255f719",
   "backend/audience.mjs": "7c2f0b5c5959ad91d315bc0e7c9ea08ddb7906aa792f6813db6e49a6b205477a",
   "backend/countable.json": "c279b7526b27479669507f83ff5f78efcca6a89e7c2711ec1f700df87c9fcff4",
   "backend/schema.sql": "fb44ed7415895ac8e519641fb631f43a065c62f00fd0d9792a069f8b6bad5cba",
@@ -86,7 +86,7 @@
   "docs/audio/fortune.m4a": "0c33270c26a8932d72ed376be937694593bdf2767100b87c49ecb74ee206c29f",
   "docs/audio/glow1.m4a": "ab530750674544035b71612b47eee93bbac07453cb2597a5642e530eb00a6ff5",
   "docs/audio/glow2.m4a": "daa3068955b3ac6014dacb31dd67e7bd3d2b04cdaa513763282d0271e65beae8",
-  "docs/audio/glow3.m4a": "9c3f9e2825b738e9494b0b16bb6496d5db849ab5c48fb47fbac6fa1e55814717",
+  "docs/audio/glow3.m4a": "47dfebad4c734ccece2c9d1237e203cd23e0cf052baf79e387aed6dde110b5a9",
   "docs/audio/hairpin-1.m4a": "c8bfe40ef325ee8243056a3cd9db911b28a6d0afd12119d9e4a814ac2f9381af",
   "docs/audio/hairpin-2.m4a": "5edcbf6213da01139482f4f15d88ef33d85583d9786d90c0c279b8531ea15a73",
   "docs/audio/hairpin.m4a": "39567fdf320b3ea813ea5bd488f4fa022cd149754c906973a2f0960437513bcc",
@@ -317,7 +317,7 @@
   "docs/dance.js": "0b5f22e6373a9ab4d673bc57a56a155205eef9230ac9056bf99970fee905965c",
   "docs/font/DMSans_700Bold.ttf": "3764a2ce62fa95596c3315c1a0ca379e7cf827ed397c97fc036925b9b20b74dc",
   "docs/font/OFL.txt": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
-  "docs/index.html": "ea517d2fb277cddd84714693e2417335a3f246a1a32770c8372a55c025e254e0",
+  "docs/index.html": "f597ecf7ba6071a8877f1070276710f3a7ee249bf63b94baed625c4c5928b558",
   "docs/listening.js": "2163cab43643e6e74b05a950c60a56f98837a86ea107315ca751a82c83b162b5",
   "docs/mark.svg": "8fb7efe36d30121a2192e76fabaab632d73f4c96366ad4ab2168d96873da5888",
   "docs/music.js": "89091d8f58ab82dea45c178fae3dfb85c10a425d242b12fd4803d83a2e52d907",
@@ -332,7 +332,7 @@
   "docs/ring.js": "729dfe01c79a8865898c6ac3fe5d5da90f0ea1a26f3fa347adfb0bd9a19a152b",
   "docs/score.js": "51397d424a6cd8b829bf1bc0e1c14fa08c178f686998b04ef488426f9b8dc74a",
   "docs/snow.js": "f67561bb24aa98e6121b7ddea45967bf04f24de12564bcaf78f0f57809d78204",
-  "docs/star.js": "a06ee32f40e493306af2a729bcc3c037a02f97aedfd38b67609cf4b6303660a8",
+  "docs/star.js": "b039fb8d158f1a1fcd37a62827ab8890a32efd4d1150968dad412501db312cf1",
   "docs/stream.js": "345ce996035bba5e2210ba0c73faed5a6b90c2ba8ce2fa259d5cd088a84035b3",
   "docs/street.js": "3734c22cb7594e57bc11d7085a34978e6733747bb841bd84d93f148b34b5d0bb",
   "docs/style.css": "463047a7d63403d1edbd7b4399c76233f939d6c819d93270b6670fa0d397c7df",
@@ -342,5 +342,5 @@
   "scripts/publish.mjs": "263b6e890335e05ecf00c1230b31c202b6bb0606af6cc44d303250ec892fe0f2",
   "scripts/vocal-lines.json": "f3afec88886e0ee1c77ae0103f756b4277ba4c5599abeb036580a61c6bba5729",
   "tests/endpoint.cjs": "f0ccf776036d53946f248b65b71b59596fb7dd817b228861ee161777740820ea",
-  "tests/player.test.cjs": "30a3e548a1da411c3343ad5d6fa4bd0ccdb42a6f4fa9f742163292ef029d50da"
+  "tests/player.test.cjs": "a65b5fbd5c6a97d674192992f049eaa07013ecb6b4df5e819538fa13008dc6c3"
 }
