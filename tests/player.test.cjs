@@ -380,7 +380,7 @@ test('all lyric versions have increasing starts in range and valid alignment met
     }
     assert.ok(live.length>0,v.url)
   }
-  assert.equal(native+estimated,236);assert.equal(missing,4)
+  assert.equal(native+estimated,239);assert.equal(missing,4)
 })
 test('preload next at most once, use it, revoke when skipped and avoid preloading on Data Saver',async()=>{
   const p=setup(),requests=[]
@@ -759,7 +759,7 @@ for(const crossTab of [false,true])test('analytics opting back in mid-song via '
   p.finish();await listener.flush(true)
   assert.ok(db.posts.every(row=>row.heard<=3800),'private minute was included')
 })
-test('analytics client permits all 235 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
+test('analytics client permits all 238 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
   const {db,p,listener}=await testAudience()
   const j=p.run('createJournal')
   const a={currentTime:0,paused:false,duration:0,played:{length:1,start:()=>0,end:()=>a.currentTime}}
@@ -773,13 +773,13 @@ test('analytics client permits all 235 eligible versions and excludes exactly th
   }
   for(let i=0;i<15;i++)await listener.flush(true)
   assert.deepEqual(db.errors,[])
-  assert.equal(db.posts.length,235)
+  assert.equal(db.posts.length,238)
   assert.ok(db.posts.every(post=>post.state==='end'&&post.origin==='manual'&&post.heard===10000))
   const rows=await db.rows(30)
-  assert.equal(rows.length,207)
-  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),235)
+  assert.equal(rows.length,210)
+  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),238)
   const scores=p.window.soundroomTotals(p.window.SONGS,rows,'manual')
-  assert.equal(scores.filter(r=>r.done).length,207)
+  assert.equal(scores.filter(r=>r.done).length,210)
 })
 test('analytics network failure retries idempotently on reconnection',async()=>{
   const {db,p,listener,makeLog}=await testAudience()
@@ -1108,14 +1108,15 @@ test('Pages rejects invalid statistics URLs and falls back to private local hist
   }
 })
 
-test('雪人值夜班 leads the library and links through the earlier EPs outside the K-pop collections',()=>{
+test('Leave a Star On leads the library and links through the earlier EPs outside the K-pop collections',()=>{
   const p=setup({},'home')
-  assert.match(p.get('hero').innerHTML,/data-id="snow".*雪人值夜班/)
-  assert.match(p.get('hero').innerHTML,/208 首歌曲.*240 個版本/)
-  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="snow".*聖誕特輯.*data-id="tape".*data-id="street".*data-id="party"/)
+  assert.match(p.get('hero').innerHTML,/data-id="star".*Leave a Star On/)
+  assert.match(p.get('hero').innerHTML,/211 首歌曲.*243 個版本/)
+  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="star".*英語聖誕.*data-id="snow".*聖誕特輯.*data-id="tape".*data-id="street".*data-id="party"/)
   assert.equal(p.run('release.tracks.length'),99)
   assert.equal(p.run('bonus.tracks.length'),45)
   for(const [ep,route,older] of [
+    ['star',/紙星星.*雪夜舞池.*聖誕包裹/,'snow'],
     ['snow',/雪夜廣場.*送貨路上.*窗邊/,'tape'],
     ['tape',/旱冰場.*辦公室.*老廠房/,'street'],
     ['street',/早班公車.*街口髮廊.*樓梯間/,'party']
@@ -1123,6 +1124,8 @@ test('雪人值夜班 leads the library and links through the earlier EPs outsid
     p.act('nav',ep)
     assert.equal(p.window.location.href,pagesBase.href+'?album='+ep)
     assert.equal(p.get('hero').className,'night '+ep)
+    if(ep==='star')assert.match(p.get('hero').innerHTML,/CHRISTMAS.*EN/)
+    if(ep==='snow')assert.match(p.get('shelf').innerHTML,/data-id="star".*英文版/)
     if(ep==='snow')assert.match(p.get('hero').innerHTML,/CHRISTMAS.*2026\.12/)
     if(ep==='tape')assert.match(p.get('hero').innerHTML,/精修版/)
     assert.match(p.get('shelf').innerHTML,route)
@@ -1132,14 +1135,66 @@ test('雪人值夜班 leads the library and links through the earlier EPs outsid
     assert.equal(p.run('visible.join()'),[1,2,3].map(i=>ep+i).join())
   }
 })
-test('holiday searches find the full Christmas EP in track order',()=>{
+test('holiday searches find both Christmas EPs in order and allow filtering by language',()=>{
   const p=setup({},'home'),search=p.get('search')
-  for(const query of ['聖誕節','圣诞节','Christmas']){
+  assert.match(p.get('tools').innerHTML,/data-id="英語"/)
+  p.act('kind','英語')
+  assert.equal(p.run('visible.join()'),'star1,star2,star3')
+  for(const query of ['聖誕節','圣诞节','Christmas','XMAS']){
     search.value=query;search.emit('input')
+    assert.equal(p.run('visible.slice(0,6).join()'),'star1,star2,star3,snow1,snow2,snow3')
+    p.act('kind','英語')
+    assert.equal(p.run('visible.join()'),'star1,star2,star3')
+    p.act('kind','華語')
     assert.equal(p.run('visible.slice(0,3).join()'),'snow1,snow2,snow3')
+  }
+  search.value='snowman  on THE night shift';search.emit('input')
+  assert.equal(p.run('visible[0]'),'star2')
+  search.value='英文版';search.emit('input')
+  assert.equal(p.run('visible.slice(0,3).join()'),'star1,star2,star3')
+})
+test('each English phrase and its translation share one searchable, tappable lyric cue',()=>{
+  const p=setup({},'star')
+  p.act('allplay')
+  p.act('lyrics')
+  for(let i=1;i<=3;i++){
+    const id='star'+i
+    assert.equal(p.current(),id)
+    const panel=p.get('panel').innerHTML
+    const v=p.run('version(track)')
+    const {live}=cueMap(p)
+    assert.equal((panel.match(/data-act="line"/g)||[]).length,live.length)
+    assert.equal((panel.match(/<span lang="en">/g)||[]).length,live.length)
+    assert.equal((panel.match(/<small lang="zh-Hant">/g)||[]).length,live.length)
+    assert.ok(v.lyrics.every(([en,zh])=>!en&&!zh||en.trim()&&zh.trim()))
+    const row=live[Math.floor(live.length/2)]
+    p.act('line',id,String(row.time))
+    assert.equal(p.run('activeLine'),row.i)
+    assert.equal(p.get('ln'+row.i).attributes['aria-current'],'true')
+    const lookup=setup({},'home'),search=lookup.get('search')
+    for(const word of v.lyrics[row.i]){
+      search.value=word;search.emit('input')
+      assert.ok(lookup.run('visible').includes(id))
+    }
+    if(i<3)p.act('next')
+  }
+})
+test('Christmas story links choose matching recordings and respect each EP’s different order',()=>{
+  const p=setup({},'star')
+  for(const [en,zh] of [['star1','snow3'],['star2','snow1'],['star3','snow2']]){
+    for(const [from,to,album] of [[en,zh,'snow'],[zh,en,'star']]){
+      p.act('details',from)
+      assert.ok(p.get('panel').innerHTML.includes('data-act="counterpart" data-id="'+to+'"'))
+      p.act('counterpart',to)
+      assert.equal(p.current(),to)
+      assert.equal(p.window.location.href,pagesBase.href+'?album='+album)
+      assert.equal(p.run('queue.join()'),[1,2,3].map(i=>album+i).join())
+      assert.equal(p.audio.currentSrc,pagesBase.href+'audio/'+to+'.m4a')
+    }
   }
 })
 for(const [ep,titles,revision=''] of [
+  ['star',['Leave a Star On','Snowman on the Night Shift','Special Delivery']],
   ['snow',['雪人值夜班','聖誕老人請簽收','留一盞星光']],
   ['tape',['倒帶舞王','格局打開','再來一首'],'?v=tape2'],
   ['street',['全車探戈','就剪一點點','聲控燈']]
