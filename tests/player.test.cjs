@@ -380,7 +380,7 @@ test('all lyric versions have increasing starts in range and valid alignment met
     }
     assert.ok(live.length>0,v.url)
   }
-  assert.equal(native+estimated,233);assert.equal(missing,4)
+  assert.equal(native+estimated,236);assert.equal(missing,4)
 })
 test('preload next at most once, use it, revoke when skipped and avoid preloading on Data Saver',async()=>{
   const p=setup(),requests=[]
@@ -759,7 +759,7 @@ for(const crossTab of [false,true])test('analytics opting back in mid-song via '
   p.finish();await listener.flush(true)
   assert.ok(db.posts.every(row=>row.heard<=3800),'private minute was included')
 })
-test('analytics client permits all 232 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
+test('analytics client permits all 235 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
   const {db,p,listener}=await testAudience()
   const j=p.run('createJournal')
   const a={currentTime:0,paused:false,duration:0,played:{length:1,start:()=>0,end:()=>a.currentTime}}
@@ -773,13 +773,13 @@ test('analytics client permits all 232 eligible versions and excludes exactly th
   }
   for(let i=0;i<15;i++)await listener.flush(true)
   assert.deepEqual(db.errors,[])
-  assert.equal(db.posts.length,232)
+  assert.equal(db.posts.length,235)
   assert.ok(db.posts.every(post=>post.state==='end'&&post.origin==='manual'&&post.heard===10000))
   const rows=await db.rows(30)
-  assert.equal(rows.length,204)
-  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),232)
+  assert.equal(rows.length,207)
+  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),235)
   const scores=p.window.soundroomTotals(p.window.SONGS,rows,'manual')
-  assert.equal(scores.filter(r=>r.done).length,204)
+  assert.equal(scores.filter(r=>r.done).length,207)
 })
 test('analytics network failure retries idempotently on reconnection',async()=>{
   const {db,p,listener,makeLog}=await testAudience()
@@ -1108,20 +1108,23 @@ test('Pages rejects invalid statistics URLs and falls back to private local hist
   }
 })
 
-test('反面也有歌 leads the library and links through both earlier EPs outside the K-pop collections',()=>{
+test('雪人值夜班 leads the library and links through the earlier EPs outside the K-pop collections',()=>{
   const p=setup({},'home')
-  assert.match(p.get('hero').innerHTML,/data-id="tape".*反面也有歌/)
-  assert.match(p.get('hero').innerHTML,/205 首歌曲.*237 個版本/)
-  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="tape".*data-id="street".*data-id="party"/)
+  assert.match(p.get('hero').innerHTML,/data-id="snow".*雪人值夜班/)
+  assert.match(p.get('hero').innerHTML,/208 首歌曲.*240 個版本/)
+  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="snow".*聖誕特輯.*data-id="tape".*data-id="street".*data-id="party"/)
   assert.equal(p.run('release.tracks.length'),99)
   assert.equal(p.run('bonus.tracks.length'),45)
   for(const [ep,route,older] of [
+    ['snow',/雪夜廣場.*送貨路上.*窗邊/,'tape'],
     ['tape',/旱冰場.*辦公室.*老廠房/,'street'],
     ['street',/早班公車.*街口髮廊.*樓梯間/,'party']
   ]){
     p.act('nav',ep)
     assert.equal(p.window.location.href,pagesBase.href+'?album='+ep)
     assert.equal(p.get('hero').className,'night '+ep)
+    if(ep==='snow')assert.match(p.get('hero').innerHTML,/CHRISTMAS.*2026\.12/)
+    if(ep==='tape')assert.match(p.get('hero').innerHTML,/精修版/)
     assert.match(p.get('shelf').innerHTML,route)
     assert.ok(p.get('shelf').innerHTML.includes('data-id="'+older+'"'))
     assert.doesNotMatch(p.get('shelf').innerHTML,/books[/]/)
@@ -1129,8 +1132,16 @@ test('反面也有歌 leads the library and links through both earlier EPs outsi
     assert.equal(p.run('visible.join()'),[1,2,3].map(i=>ep+i).join())
   }
 })
-for(const [ep,titles] of [
-  ['tape',['倒帶舞王','格局打開','再來一首']],
+test('holiday searches find the full Christmas EP in track order',()=>{
+  const p=setup({},'home'),search=p.get('search')
+  for(const query of ['聖誕節','圣诞节','Christmas']){
+    search.value=query;search.emit('input')
+    assert.equal(p.run('visible.slice(0,3).join()'),'snow1,snow2,snow3')
+  }
+})
+for(const [ep,titles,revision=''] of [
+  ['snow',['雪人值夜班','聖誕老人請簽收','留一盞星光']],
+  ['tape',['倒帶舞王','格局打開','再來一首'],'?v=tape2'],
   ['street',['全車探戈','就剪一點點','聲控燈']]
 ]){
   test('direct '+ep+' EP link plays three songs in order with synced lyrics and working downloads',()=>{
@@ -1142,9 +1153,11 @@ for(const [ep,titles] of [
       assert.equal(p.current(),id)
       assert.equal(p.run('track.title'),title)
       assert.equal(p.run('track.art'),'art/'+ep+'.jpg')
-      assert.equal(p.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a')
+      const url='audio/'+id+'.m4a'
+      assert.equal(p.run('version(track).url'),url)
+      assert.equal(p.audio.currentSrc,pagesBase.href+url+revision)
       p.act('details',id)
-      assert.ok(p.get('panel').innerHTML.includes('href="audio/'+id+'.m4a"'))
+      assert.ok(p.get('panel').innerHTML.includes('href="'+url+revision+'"'))
       p.act('lyrics',id)
       assert.match(p.get('panel').innerHTML,/data-act="line"/)
       assert.doesNotMatch(p.get('panel').innerHTML,/books[/]/)
@@ -1159,7 +1172,7 @@ for(const [ep,titles] of [
   test(ep+' EP uses one mobile audio stream and follows lyrics across hidden chapter transitions',async()=>{
     const p=setup({},ep,true)
     p.act('allplay');await p.settle()
-    assert.deepEqual(p.requests,[1,2,3].map(i=>'audio/'+ep+i+'.m4a'))
+    assert.deepEqual(p.requests,[1,2,3].map(i=>'audio/'+ep+i+'.m4a'+revision))
     assert.equal(p.run('chapters.ids.length'),3)
     p.act('lyrics')
     const end=p.run('chapters.starts[2]')
@@ -1215,14 +1228,17 @@ test('background playback remuxes the Mandarin EP and updates tracks on return',
   assert.equal(p.logs().filter(r=>r.done).length,2)
   assert.equal(p.count(),1)
 })
-test('remastered audio uses a fresh download and fallback URL, keeping prior listens and the analytics key',async()=>{
-  const url='audio/party1.m4a',src=url+'?v=gold2',db=await ramDb()
-  const old={id:'party1',url,ratio:1,done:true,at:1749999999999,len:93.134}
-  const p=setup({listens:[old]},'party',true,db.endpoint)
+for(const [ep,revision,len] of [['party','gold2',93.134],['tape','tape2',121.573]])
+test(ep+' remaster uses a fresh download and fallback URL, keeping prior listens and the analytics key',async()=>{
+  const id=ep+'1',url='audio/'+id+'.m4a',src=url+'?v='+revision,db=await ramDb()
+  const old={id,url,ratio:1,done:true,at:1749999999999,len}
+  const p=setup({listens:[old],fav:[id]},ep,true,db.endpoint)
+  assert.equal(p.run('fav.includes(current)'),true)
+  assert.equal(p.run('version(track).len'),len)
   p.blocked.add(src)
   p.act('allplay');await p.settle()
   assert.equal(p.audio.currentSrc,pagesBase.href+src)
-  p.act('details','party1')
+  p.act('details',id)
   assert.ok(p.get('panel').innerHTML.includes('href="'+src+'"'))
   p.playFor(32)
   await p.run('audience.flush(true)');await p.settle()
