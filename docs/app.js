@@ -1,10 +1,11 @@
 'use strict';
 // Each Mandarin EP owns its track order. Numbered K-pop collections stay separate.
 const eps=[
- {key:'street',name:'這條街',songs:window.STREET_SONGS},
+ {key:'tape',name:'反面也有歌',songs:window.TAPE_SONGS,stops:['旱冰場','辦公室','老廠房']},
+ {key:'street',name:'這條街',songs:window.STREET_SONGS,stops:['早班公車','街口髮廊','樓梯間']},
  {key:'party',name:'散席以後',songs:window.PARTY_SONGS}
-].filter(ep=>ep.songs?.length).map(({key,name,songs})=>({
- key,name,pic:key,art:songs[0].art,genre:'華語饒舌',tracks:songs.map(song=>song.id),
+].filter(ep=>ep.songs?.length).map(({key,name,songs,stops})=>({
+ key,name,stops,pic:key,art:songs[0].art,genre:'華語饒舌',tracks:songs.map(song=>song.id),
  songs:songs.map((song,i)=>({...song,album:name,record:key,track:i+1,sub:song.sub||name}))
 }))
 window.SONGS.unshift(...eps.flatMap(ep=>ep.songs))
@@ -284,9 +285,9 @@ document.addEventListener('change',ev=>{if(ev.target.id==='scorePeriod'){period=
 function epShelf(p){
  const home=pill('nav','music','全部歌曲','home','flat')
  if(p.key==='party')return '<div class="shelftop"><h2>喜宴、續攤、送站</h2><div>'+partyBook+home+'</div></div>'
- const previous=eps.find(ep=>ep.key==='party')
- const stops=['早班公車','街口髮廊','樓梯間'].map(place=>'<span>'+place+'</span>').join('')
- return '<div class="shelftop streetShelf"><h2 class="streetRoute">'+stops+'</h2><div>'+
+ const previous=eps[eps.indexOf(p)+1]
+ const stops=p.stops.map(place=>'<span>'+e(place)+'</span>').join('')
+ return '<div class="shelftop epShelf '+p.key+'"><h2 class="epRoute">'+stops+'</h2><div>'+
   (previous?pill('nav','album',previous.name,previous.key,'flat'):'')+home+'</div></div>'
 }
 function draw(resetScroll=false){

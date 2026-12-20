@@ -418,20 +418,47 @@ form .primary{width:100%}
 #hero.night.street .primary{background:#ffca78;color:#102035}
 #hero.night.street .primary:hover{background:#ffdb9f}
 #hero.night.street .secondary{background:#0e203bcc}
-.streetRoute,.streetRoute span{display:flex;align-items:center}
-.streetRoute span+span:before{
+/* 反面也有歌 · the cassette label and speed stripes carry through to the player. */
+.epJump.tape{background:#fcd239;color:#241810;border-color:#ffdf7c}
+.epJump.tape img{border-radius:5px;box-shadow:0 0 0 1px #24181070}
+.epJump.tape:hover,#hero.night.tape .primary:hover{background:#ffe17a}
+#hero.night.tape{
+ background:linear-gradient(116deg,#19140f 0%,#302019 56%,#6f2a14 72%,#da4d14 100%);
+ box-shadow:inset 0 -1px 0 #f9dc8e21;
+}
+#hero.night.tape:before{
+ inset:0;filter:none;opacity:1;
+ background:linear-gradient(172deg,transparent 55%,#fcd239 55% 57%,transparent 57% 59%,#ff6525 59% 65%,transparent 65%),
+  radial-gradient(#24181099 1px,transparent 1.3px) 0 0 / 5px 5px;
+ mask-image:linear-gradient(90deg,transparent 48%,#000 78%);
+}
+#hero.night.tape:after{box-shadow:0 10px 28px #1c0f0ba8,0 0 0 1px #f9dc8e80;border-radius:4px}
+#hero.night.tape h1{color:#ffedbc;text-shadow:2px 2px 0 #a63008}
+#hero.night.tape .eyebrow{color:#fcd239}
+#hero.night.tape .primary{color:#241810;background:#fcd239}
+#hero.night.tape .secondary{background:#241810e6;border-color:#f9dc8e6b}
+#hero.night.tape .secondary:hover{background:#5a2715}
+.epRoute,.epRoute span{display:flex;align-items:center}
+.epRoute span+span:before{
  content:"";width:clamp(20px,4vw,58px);height:7px;margin-inline:clamp(7px,1.2vw,14px);
  background:radial-gradient(circle at 3px 50%,#ffce80 2.5px,transparent 3px),
   radial-gradient(circle at calc(100% - 3px) 50%,#ffce80 2.5px,transparent 3px),
   linear-gradient(#e5ab5d,#e5ab5d) center / 95% 1px no-repeat;
 }
-#shelf .streetShelf .flat{color:#ffd18c;min-height:36px}
+#shelf .epShelf .flat{color:#ffd18c;min-height:36px}
+#shelf .epShelf.tape .flat{color:#fcd239}
+.epShelf.tape .epRoute span+span:before{
+ height:9px;width:20px;transform:skewX(-22deg);
+ background:linear-gradient(90deg,#fcd239 35%,transparent 35% 45%,#ef591c 45% 70%,transparent 70% 80%,#ef591c 80%);
+}
 @media(max-width:620px){
+ #hero.night.tape h1{font-size:clamp(25px,7.8vw,40px);min-height:2.1em}
+ #hero.night.tape:before{mask-image:linear-gradient(90deg,transparent 64%,#000 82%)}
  #hero.night.street h1{font-size:clamp(32px,9vw,42px);min-height:1.9em}
- .streetShelf{gap:6px;padding-bottom:0}
- .streetRoute span+span:before{width:clamp(15px,5vw,30px);margin-inline:6px}
+ .epShelf{gap:6px;padding-bottom:0}
+ .epRoute span+span:before{width:clamp(15px,5vw,30px);margin-inline:6px}
 }
 @media(max-width:365px){
- #hero.night.street .eyebrow{font-size:10.5px;letter-spacing:.6px}
- .streetRoute span+span:before{margin-inline:4px}
+ #hero.night:is(.street,.tape) .eyebrow{font-size:10.5px;letter-spacing:.6px}
+ .epRoute span+span:before{margin-inline:4px}
 }
