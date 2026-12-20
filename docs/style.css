@@ -404,3 +404,34 @@ form .primary{width:100%}
 #hero.night.party .eyebrow{color:#ffdda1}
 #hero.night.party .primary{background:#ffe2a0;color:#26131b}
 #hero.night.party .primary:hover{background:#fff0cb}
+
+/* 這條街 · a dusk-blue sleeve with a three-stop route in lamplight. */
+.epJump.street{color:#ffe2ac;background:#0d203be8;border-color:#ffca784f}
+.epJump.street:hover{background:#234570}
+#hero.night.street{
+ background:radial-gradient(ellipse at 83% 110%,#f59a4e 0%,#ab61534a 31%,transparent 53%),linear-gradient(118deg,#0b1935 5%,#183962 52%,#3c6799);
+ box-shadow:inset 145px 0 115px -35px #06152c88;
+}
+#hero.night.street:before{opacity:.28;filter:blur(52px)}
+#hero.night.street:after{box-shadow:0 14px 35px #030b1f80,0 0 0 1px #ffdea966}
+#hero.night.street .eyebrow{color:#ffdfa1}
+#hero.night.street .primary{background:#ffca78;color:#102035}
+#hero.night.street .primary:hover{background:#ffdb9f}
+#hero.night.street .secondary{background:#0e203bcc}
+.streetRoute,.streetRoute span{display:flex;align-items:center}
+.streetRoute span+span:before{
+ content:"";width:clamp(20px,4vw,58px);height:7px;margin-inline:clamp(7px,1.2vw,14px);
+ background:radial-gradient(circle at 3px 50%,#ffce80 2.5px,transparent 3px),
+  radial-gradient(circle at calc(100% - 3px) 50%,#ffce80 2.5px,transparent 3px),
+  linear-gradient(#e5ab5d,#e5ab5d) center / 95% 1px no-repeat;
+}
+#shelf .streetShelf .flat{color:#ffd18c;min-height:36px}
+@media(max-width:620px){
+ #hero.night.street h1{font-size:clamp(32px,9vw,42px);min-height:1.9em}
+ .streetShelf{gap:6px;padding-bottom:0}
+ .streetRoute span+span:before{width:clamp(15px,5vw,30px);margin-inline:6px}
+}
+@media(max-width:365px){
+ #hero.night.street .eyebrow{font-size:10.5px;letter-spacing:.6px}
+ .streetRoute span+span:before{margin-inline:4px}
+}
