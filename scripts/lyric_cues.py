@@ -26,8 +26,8 @@ FPS = 25
 
 def catalogue():
     js = """global.window = global
-    for (const n of ['music', 'dance', 'ring', 'night']) require('./docs/' + n + '.js')
-    console.log(JSON.stringify(SONGS))"""
+    for (const n of ['music', 'dance', 'ring', 'night', 'party']) require('./docs/' + n + '.js')
+    console.log(JSON.stringify([...SONGS,...PARTY_SONGS]))"""
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
 
 

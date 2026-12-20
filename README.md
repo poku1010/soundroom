@@ -1,6 +1,20 @@
 # Soundroom 原創音樂庫
 
-這份 GitHub Pages 版本從 Soundroom 第 19 版整理而來，包含 196 首歌的 228 個音檔、5 支影片、3 本歌詞本、封面與歌詞時間軸。所有媒體都放在 docs 內，播放時無須依賴原站。原站和原站的收聽資料庫均可繼續使用。
+**[開啟 Soundroom 播放器](https://poku1010.github.io/soundroom/)　·　[新專輯《散席以後》](https://poku1010.github.io/soundroom/?album=party)　·　[全站收聽統計](https://poku1010.github.io/soundroom/?album=insights)**
+
+## 散席以後
+
+三首華語饒舌，從喜宴、續攤，一路唱到隔天送站。由 Soundroom 製作，AI 合成人聲與編曲。[繁中歌詞本](docs/books/party.pdf)可在手機翻閱。
+
+| 曲序 | 歌名 | 音檔 |
+| --- | --- | --- |
+| 01 | 金耳環 | [收聽](https://poku1010.github.io/soundroom/audio/party1.m4a) |
+| 02 | 別動，我來 | [收聽](https://poku1010.github.io/soundroom/audio/party2.m4a) |
+| 03 | 一腳蹬 | [收聽](https://poku1010.github.io/soundroom/audio/party3.m4a) |
+
+## 曲庫
+
+目前共 199 個曲目、231 個音檔、5 支影片與 4 本歌詞本。音檔中有 5 個為試聽或比較用途，《照舊》只有試聽版。歌曲吸引力統計涵蓋 198 首歌的 226 個版本。播放檔、封面和歌詞都在 [docs](docs/) 下。
 
 ## 播放與紀錄
 

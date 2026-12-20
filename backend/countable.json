@@ -890,5 +890,17 @@
  "audio/after.m4a": [
   "after",
   156550
+ ],
+ "audio/party1.m4a": [
+  "party1",
+  93134
+ ],
+ "audio/party2.m4a": [
+  "party2",
+  81800
+ ],
+ "audio/party3.m4a": [
+  "party3",
+  115136
  ]
 }

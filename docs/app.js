@@ -1,4 +1,11 @@
 'use strict';
+// Keep the latest EP separate from the numbered K-pop collections.
+const partyTracks=(window.PARTY_SONGS||[]).map((song,index)=>({
+ ...song,album:'散席以後',record:'party',track:index+1,sub:song.sub||'散席以後'
+}))
+const party=partyTracks.length?{key:'party',name:'散席以後',tracks:partyTracks.map(s=>s.id),pic:'party',art:partyTracks[0].art,genre:'華語饒舌'}:null
+window.SONGS.unshift(...partyTracks)
+const albumArt=p=>p.art||'art/'+p.pic+'.webp'
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)], A=$('audio'), S=window.SONGS, byId=Object.fromEntries(S.map(s=>[s.id,s])), ids=S.map(s=>s.id);
 const icons={
 refresh:'M20 11a8 8 0 1 0-1.4 5.5M20 5v6h-6',
@@ -44,11 +51,13 @@ function dur(t){let m=Math.round(t/60);return (m>59?Math.floor(m/60)+' 小時 ':
 function btn(a,i,t,c='ib',id='',v=''){return `<button class="${c}" data-act="${a}" data-id="${id}" data-v="${v}" title="${e(t)}" aria-label="${e(t)}">${ico(i)}</button>`}
 function pill(a,i,t,id='',c='secondary',v=''){return `<button class="${c}" data-act="${a}" data-id="${id}" data-v="${v}">${i?ico(i):''}${e(t)}</button>`}
 const eq='<span class="eq"><b></b><b></b><b></b><b></b></span>'
+const partyBook='<a class="flat" href="books/party.pdf" target="_blank" rel="noopener">'+ico('file')+'繁中歌詞本</a>'
 const sections=[['home','music','全部歌曲'],['fav','heart','我的收藏'],['history','history','最近播放'],['insights','bars','歌曲吸引力'],['videos','movie','音樂影片']]
 const special=window.RECORDS
 const release={key:'99',name:'午夜新歌集',pic:'n12',tracks:special.slice(0,11).flatMap(s=>s.tracks)}
 const bonus={key:'extra',name:'清晨加映',pic:special[11]?.pic||'n12',tracks:special.slice(11).flatMap(s=>s.tracks)}
-const newPages=[release,...(bonus.tracks.length?[bonus]:[]),...special]
+const featured=party?[party,...special]:special
+const newPages=[...(party?[party]:[]),release,...(bonus.tracks.length?[bonus]:[]),...special]
 const albumKeys=['soran','dance','ring',...newPages.map(p=>p.key)]
 const albumPage=s=>s.record||(s.album==='誰點的？'?'ring':s.album==='我不會跳舞'?'dance':'soran')
 const requested=new URLSearchParams(location.search).get('album')
@@ -66,7 +75,7 @@ const media=[{id:'ring',title:'誰點的？・九首串聽',pic:'ring',time:wind
 function inform(msg){clearTimeout(timer);$('notice').textContent=msg;$('notice').classList.add('show');timer=setTimeout(()=>$('notice').classList.remove('show'),2450)}
 function nav(){
  $('sections').innerHTML=sections.map(([key,i,t])=>pill('nav',i,t,key,'sbmenu'+(page===key&&!q?' active':''))).join('')
- $('lists').innerHTML=[...playlists,...custom].map(l=>`<button data-act="nav" data-id="${l.key}" class="playlist${page===l.key&&!q?' active':''}">${l.pic||l.tracks.length?'<img src="'+(l.pic?'art/'+l.pic+'.webp':byId[l.tracks[0]].art)+'" alt="">':'<i class="blank">'+ico('music')+'</i>'}<span>${e(l.name)}<small>${l.tracks.length} 首歌曲</small></span></button>`).join('')
+ $('lists').innerHTML=[...playlists,...custom].map(l=>`<button data-act="nav" data-id="${l.key}" class="playlist${page===l.key&&!q?' active':''}">${l.pic||l.tracks.length?'<img src="'+(l.pic?albumArt(l):byId[l.tracks[0]].art)+'" alt="">':'<i class="blank">'+ico('music')+'</i>'}<span>${e(l.name)}<small>${l.tracks.length} 首歌曲</small></span></button>`).join('')
 }
 function heart(id){let yes=fav.includes(id);return `<button class="ib heart ${yes?'yes':''}" data-act="fav" data-id="${id}" aria-label="${yes?'取消收藏':'加入收藏'} ${e(byId[id].title)}" title="${yes?'取消收藏':'加入收藏'}" aria-pressed="${yes}">${ico('heart',yes)}</button>`}
 function getSub(s){return versionIdx(s)?version(s).label:s.sub}
@@ -282,15 +291,16 @@ function draw(resetScroll=false){
  let sec=visible.reduce((tot,k)=>tot+version(byId[k]).len,0)
  let h=q?'搜尋結果':p?p.name:page==='home'?'原創音樂庫':sections.find(a=>a[0]===page)[2]
  const album=['soran','dance','ring'].includes(page)&&!q, night=!q&&newPages.includes(p), annual=night&&(p===release||p===bonus), customPage=p&&!p.pic&&!q
- const hint=night?(annual?'SOUNDROOM  /  K-POP':'K-POP  /  '+String(special.indexOf(p)+1).padStart(2,'0')):q?'SEARCH':p?(album?(page==='ring'?'WHO ORDERED THIS?   /   ALBUM':page==='dance'?'I CAN’T DANCE!   /   ALBUM':'소란주의보   /   ALBUM'):'PLAYLIST'):({home:'ORIGINAL COLLECTION',fav:'FAVORITES',history:'RECENTLY PLAYED',videos:'MUSIC VIDEOS'})[page]
+ const ep=night&&p===party, spotlight=page==='home'&&!q&&kind==='全部'&&party
+ const hint=ep?'MANDARIN RAP  /  EP':night?(annual?'SOUNDROOM  /  K-POP':'K-POP  /  '+String(special.indexOf(p)+1).padStart(2,'0')):q?'SEARCH':p?(album?(page==='ring'?'WHO ORDERED THIS?   /   ALBUM':page==='dance'?'I CAN’T DANCE!   /   ALBUM':'소란주의보   /   ALBUM'):'PLAYLIST'):({home:'ORIGINAL COLLECTION',fav:'FAVORITES',history:'RECENTLY PLAYED',videos:'MUSIC VIDEOS'})[page]
  const summary=movies?'5 部影片<b></b>2 部 MV、3 部專輯串聽':visible.length+' 首歌曲'+(visible.length?'<b></b>'+dur(sec):'')+(!q&&page==='home'&&kind==='全部'?'<b></b>'+S.reduce((n,s)=>n+s.versions.length,0)+' 個版本':'')
- const actions=night?pill('allplay','play','播放全部','','primary')+pill('sample','bars','精華串聽'):movies?pill('movie','play','播放 MV','cheese','primary')+pill('movie','album','新輯串聽','ring'): (visible.length?pill('allplay','play','播放全部','','primary')+(album?pill('movie','movie','精華串聽',page==='soran'?'sampler':page):pill('mix','shuffle','隨機播放')):'')+(customPage?btn('editlist','edit','編輯播放清單','ib',page):'')
- $('hero').className=night?'night':album?'is-'+page:''
- $('hero').style.setProperty('--cover',night?'url(art/'+p.pic+'.webp)':'none')
- let showcase=!q&&(page==='home'&&kind==='全部'||annual), ix=page==='extra'?special.slice(11):page==='99'?special.slice(0,11):special
- $('shelf').innerHTML=showcase?'<div class="shelftop"><h2>'+(annual?'按專輯聽':'新上架 · '+special.length+' 張專輯')+'</h2><div>'+(bonus.tracks.length&&page!=='extra'?pill('nav','album','清晨加映 · '+bonus.tracks.length,'extra','flat'):'')+(annual?(bonus.tracks.length&&page==='extra'?pill('nav','album','午夜新歌集','99','flat'):pill('nav','music','全部歌曲','home','flat')):pill('nav','album',release.tracks.length+' 首新歌','99','flat'))+'</div></div><div class="recordlane'+(annual?' full':'')+'">'+ix.map(r=>'<button data-act="nav" data-id="'+r.key+'" aria-label="專輯 '+e(r.name)+'"><img src="art/'+r.pic+'.webp" alt=""><strong>'+e(r.name)+'</strong><small>'+e(r.genre)+' · '+r.tracks.length+' 首</small></button>').join('')+'</div>':night?'<div class="shelftop"><h2>'+e(p.ko)+'</h2>'+pill('nav','album','新歌總覽',special.indexOf(p)>=11?'extra':'99','flat')+'</div>':''
- $('hero').innerHTML=`<div class="eyebrow">${ico('bars')}${hint}</div><h1>${e(h)}</h1><div class="summary">${summary}</div>${actions?'<div class="actions">'+actions+'</div>':''}`
- let filters=night?'<strong>歌曲</strong>'+pill('mix','shuffle','隨機播放','','flat'):allkinds.size>1?kinds.filter(([k])=>k==='全部'||allkinds.has(k)).map(([k,t])=>pill('kind','',t,k,'pill'+(k===kind?' active':''))).join(''):album?'<a class="flat" href="books/'+page+'.pdf" target="_blank" rel="noopener">中韓歌詞本與舞步</a>':q?pill('clear','','清除搜尋','','pill'):customPage?pill('picklist','add','加入歌曲',page,'pill'):'<strong>歌曲</strong>'
+ const actions=night&&!ep?pill('allplay','play','播放全部','','primary')+pill('sample','bars','精華串聽'):movies?pill('movie','play','播放 MV','cheese','primary')+pill('movie','album','新輯串聽','ring'): (visible.length?pill('allplay','play','播放全部','','primary')+(album?pill('movie','movie','精華串聽',page==='soran'?'sampler':page):pill('mix','shuffle','隨機播放')):'')+(customPage?btn('editlist','edit','編輯播放清單','ib',page):'')
+ $('hero').className=ep?'night party':night?'night':album?'is-'+page:''
+ $('hero').style.setProperty('--cover',night?'url('+albumArt(p)+')':'none')
+ let showcase=!q&&(page==='home'&&kind==='全部'||annual), ix=page==='extra'?special.slice(11):page==='99'?special.slice(0,11):featured
+ $('shelf').innerHTML=showcase?'<div class="shelftop"><h2>'+(annual?'按專輯聽':'新上架 · '+featured.length+' 張專輯')+'</h2><div>'+(bonus.tracks.length&&page!=='extra'?pill('nav','album','清晨加映 · '+bonus.tracks.length,'extra','flat'):'')+(annual?(bonus.tracks.length&&page==='extra'?pill('nav','album','午夜新歌集','99','flat'):pill('nav','music','全部歌曲','home','flat')):pill('nav','album',release.tracks.length+' 首新歌','99','flat'))+'</div></div><div class="recordlane'+(annual?' full':'')+'">'+ix.map(r=>'<button data-act="nav" data-id="'+r.key+'" aria-label="專輯 '+e(r.name)+'"><img src="'+albumArt(r)+'" alt=""><strong>'+e(r.name)+'</strong><small>'+e(r.genre)+' · '+r.tracks.length+' 首</small></button>').join('')+'</div>':ep?'<div class="shelftop"><h2>喜宴、續攤、送站</h2><div>'+partyBook+pill('nav','music','全部歌曲','home','flat')+'</div></div>':night?'<div class="shelftop"><h2>'+e(p.ko)+'</h2>'+pill('nav','album','新歌總覽',special.indexOf(p)>=11?'extra':'99','flat')+'</div>':''
+ $('hero').innerHTML=`${spotlight?'<button class="epJump" data-act="nav" data-id="party"><img src="'+albumArt(party)+'" alt="">新上架 · 散席以後'+ico('next')+'</button>':'<div class="eyebrow">'+ico('bars')+hint+'</div>'}<h1>${e(h)}</h1><div class="summary">${summary}</div>${actions?'<div class="actions">'+actions+'</div>':''}`
+ let filters=night&&!ep?'<strong>歌曲</strong>'+pill('mix','shuffle','隨機播放','','flat'):allkinds.size>1?kinds.filter(([k])=>k==='全部'||allkinds.has(k)).map(([k,t])=>pill('kind','',t,k,'pill'+(k===kind?' active':''))).join(''):album?'<a class="flat" href="books/'+page+'.pdf" target="_blank" rel="noopener">中韓歌詞本與舞步</a>':q?pill('clear','','清除搜尋','','pill'):customPage?pill('picklist','add','加入歌曲',page,'pill'):'<strong>歌曲</strong>'
 
  $('tools').innerHTML=movies?'<h3>精選影片</h3>':`<div class="filters">${filters}</div><div class="toolsRight"><button class="sortbtn" data-act="sort" aria-label="排序">${ico('sort')}<span>${sortNames[sort]}</span>${ico('down')}</button><span class="vline"></span><div class="view">${btn('layout','list','列表模式','ib '+(view==='list'?'active':''),'list')}${btn('layout','grid','格狀模式','ib '+(view==='grid'?'active':''),'grid')}</div></div>`
  const thead='<div class="tablehead tablegrid"><span class="tc">#</span><span>歌曲名稱</span><span class="genre">曲風</span><span>試聽 / 版本</span><span></span><span class="tc" title="時長">'+ico('clock')+'</span><span></span></div>'
@@ -318,7 +328,7 @@ function showNow(){
  $('now').innerHTML=`<button class="trackmain" data-act="details" data-id="${current}" aria-label="正在播放 · ${track.title}"><img alt="" src="${track.art}">${ti(track,false)}</button>${heart(current)}`
  $('duration').textContent=fmt(version(track).len)
  $('seek').max=version(track).len
- try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:track.title,artist:getSub(track),album:track.album||'Soundroom',artwork:[{src:track.art,type:'image/webp'}]})}catch{}
+ try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:track.title,artist:getSub(track),album:track.album||'Soundroom',artwork:[{src:track.art,type:/\.jpe?g$/i.test(track.art)?'image/jpeg':'image/webp'}]})}catch{}
  if(focusPanel==='queue')queuePanel()
  if(focusPanel==='lyrics')lyricsPanel(current)
  if(focusPanel==='details'&&panelId===current)details(current)
@@ -804,7 +814,7 @@ function arrangeWords(){
  const base=v.times||window.SR_CUES?.[v.url]||[]
  const map=alignedWords[v.url]
  unplaced=new Set(map?.skip||[])
- wordEnds=Object.fromEntries(Object.entries(map?.ends||{}).map(([i,t])=>[i,t+delta]))
+ wordEnds=Object.fromEntries(Object.entries(v.ends||map?.ends||{}).map(([i,t])=>[i,t+delta]))
  wordTimes=base.map(t=>t+delta)
  wordTimes.forEach((t,i)=>{const line=$('ln'+i);if(line&&!unplaced.has(i))line.dataset.v=String(Math.max(0,Math.min(v.len-.1,t)))})
  if($('lag'))$('lag').textContent=(delta>0?'+':'')+delta.toFixed(1)+' 秒'
@@ -832,7 +842,7 @@ function lyricsPanel(id){
   return `<${tag} id="ln${i}" class="lyricline" ${timed?'data-act="line" data-id="'+id+'" data-v="'+times[i]+'"':''}>${e(a)}${b?'<small>'+e(b)+'</small>':''}</${tag}>`
  }).join('')
  const empty=s.kind==='器樂'||/配樂/.test(v.label)?'這個版本為純音樂。':'目前沒有這個版本的歌詞。'
- const book=s.album&&!s.record?'<a class="flat" target="_blank" rel="noopener" href="books/'+albumPage(s)+'.pdf">完整歌詞本與舞步</a>':''
+ const book=s.record==='party'?partyBook:s.album&&!s.record?'<a class="flat" target="_blank" rel="noopener" href="books/'+albumPage(s)+'.pdf">完整歌詞本與舞步</a>':''
  panel('lyrics',s.title+' · 歌詞',lines.length?'<div class="lines">'+rows+book+'</div>':'<p class="dim">'+empty+'</p>'+book,id)
  wordVersion=v
  $('lyricsKey').setAttribute('aria-expanded','true')
@@ -864,7 +874,7 @@ function details(id){
  const s=byId[id],v=version(s)
  let detailsHtml=`<div class="details"><img class="art" src="${s.art}" alt="${s.title}封面"><div class="subhead"><h2 style="color:white">${e(s.title)}</h2>${heart(id)}</div><div class="subtitle">${e(getSub(s))} · ${e(s.genre)} · ${fmt(v.len)}</div><div class="actions">${pill('listen',current===id&&isPlaying()?'pause':'play',current===id&&isPlaying()?'暫停':'播放',id,'primary')}${v.lyrics?.length?pill('lyrics','mic','歌詞',id):''}${s.mv&&!versionIdx(s)?pill('movie','movie','MV',s.mv):''}${btn('menu','more','更多','ib',id)}</div>${s.story?'<p>'+e(s.story)+'</p>':''}`
  if(s.versions.length>1)detailsHtml+='<div class="subhead soft">版本</div>'+s.versions.map((z,i)=>`<button class="playlistsel ${v===z?'activeText':''}" data-act="pick" data-id="${id}" data-v="${i}">${ico(v===z?'check':'play')}${e(z.label)}<span class="dim" style="margin-left:auto">${fmt(z.len)}</span></button>`).join('')
- if(s.record)detailsHtml+='<div class="subhead soft">'+e(s.album)+' · '+String(s.track).padStart(2,'0')+'</div><div class="actions">'+pill('hook','play','從精華聽',id)+pill('nav','album','專輯',s.record)+'</div>'
+ if(s.record)detailsHtml+='<div class="subhead soft">'+e(s.album)+' · '+String(s.track).padStart(2,'0')+'</div><div class="actions">'+(s.hook?pill('hook','play','從精華聽',id):'')+pill('nav','album','專輯',s.record)+'</div>'
  else if(s.album)detailsHtml+='<div class="subhead soft">'+e(s.album)+' · '+String(s.track).padStart(2,'0')+'</div><p>'+e(s.move)+'</p><div class="actions">'+pill('hook','play','從副歌聽',id)+pill('nav','album','專輯',albumPage(s))+'</div><a class="playlistsel" href="books/'+albumPage(s)+'.pdf" target="_blank" rel="noopener">'+ico('file')+'中韓歌詞本與舞步</a>'
  detailsHtml+=download(s).replace('<a ','<a class="playlistsel" ')+pill('add','add','加入播放清單',id,'playlistsel')
  panel('details','歌曲資訊',detailsHtml+'</div>',id)

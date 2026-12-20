@@ -394,3 +394,13 @@ form .primary{width:100%}
 .shelftop{flex-wrap:wrap}
 .shelftop>div{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
 @media(max-width:480px){.shelftop>div:has(>button+button){width:100%;justify-content:space-between}.shelftop>div button{font-size:13px}}
+
+/* The featured EP stays within thumb reach above the album shelf. */
+.epJump{background:#1a101ad9;border:1px solid #ffdca35c;border-radius:30px;color:#ffedc0;padding:4px 13px 4px 5px;font-size:14px;font-weight:700;min-height:44px}
+.epJump img{width:34px;height:34px;border-radius:50%}
+.epJump svg{width:13px;height:13px}
+.epJump:hover{background:#522324}
+#hero.night.party{background:linear-gradient(120deg,#241522,#a82b23)}
+#hero.night.party .eyebrow{color:#ffdda1}
+#hero.night.party .primary{background:#ffe2a0;color:#26131b}
+#hero.night.party .primary:hover{background:#fff0cb}

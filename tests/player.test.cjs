@@ -343,7 +343,7 @@ test('blocked automatic transition shows persistent tap-to-resume and no prematu
 function cueMap(p,v=p.run('version(track)')){
   const settings=p.window.SR_ALIGNMENT?.[v.url]||{}
   const skip=new Set(settings.skip||[])
-  const ends=settings.ends||{}
+  const ends=v.ends||settings.ends||{}
   const times=v.times||p.window.SR_CUES?.[v.url]||[]
   const rows=Array.from(times,(time,i)=>({i,time,skipped:skip.has(i),
     blank:!v.lyrics[i].some(Boolean),end:ends[i]??Infinity}))
@@ -380,7 +380,7 @@ test('all lyric versions have increasing starts in range and valid alignment met
     }
     assert.ok(live.length>0,v.url)
   }
-  assert.equal(native+estimated,224);assert.equal(missing,4)
+  assert.equal(native+estimated,227);assert.equal(missing,4)
 })
 test('preload next at most once, use it, revoke when skipped and avoid preloading on Data Saver',async()=>{
   const p=setup(),requests=[]
@@ -759,7 +759,7 @@ for(const crossTab of [false,true])test('analytics opting back in mid-song via '
   p.finish();await listener.flush(true)
   assert.ok(db.posts.every(row=>row.heard<=3800),'private minute was included')
 })
-test('analytics client permits all 223 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
+test('analytics client permits all 226 eligible versions and excludes exactly the five preview versions, loops and hooks',async()=>{
   const {db,p,listener}=await testAudience()
   const j=p.run('createJournal')
   const a={currentTime:0,paused:false,duration:0,played:{length:1,start:()=>0,end:()=>a.currentTime}}
@@ -773,13 +773,13 @@ test('analytics client permits all 223 eligible versions and excludes exactly th
   }
   for(let i=0;i<15;i++)await listener.flush(true)
   assert.deepEqual(db.errors,[])
-  assert.equal(db.posts.length,223)
+  assert.equal(db.posts.length,226)
   assert.ok(db.posts.every(post=>post.state==='end'&&post.origin==='manual'&&post.heard===10000))
   const rows=await db.rows(30)
-  assert.equal(rows.length,195)
-  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),223)
+  assert.equal(rows.length,198)
+  assert.equal(rows.reduce((sum,row)=>sum+row.n,0),226)
   const scores=p.window.soundroomTotals(p.window.SONGS,rows,'manual')
-  assert.equal(scores.filter(r=>r.done).length,195)
+  assert.equal(scores.filter(r=>r.done).length,198)
 })
 test('analytics network failure retries idempotently on reconnection',async()=>{
   const {db,p,listener,makeLog}=await testAudience()
@@ -1031,12 +1031,12 @@ test('Pages code and all declared assets are present under the project path',()=
   }
   assert.equal(audio.size,songs.flatMap(s=>s.versions).length)
   assert.deepEqual([...audio].sort(),fs.readdirSync(path.join(root,'audio')).filter(f=>f.endsWith('.m4a')).map(f=>'audio/'+f).sort())
-  for(const album of p.run('playlists'))if(album.pic)localFile('art/'+album.pic+'.webp')
+  for(const album of p.run('playlists'))if(album.pic)localFile(album.art||'art/'+album.pic+'.webp')
   for(const movie of p.run('media')){
     movieOrAudio('mv/'+movie.id+'.mp4')
     localFile('art/'+movie.pic+'.webp')
   }
-  for(const book of ['soran','dance','ring'])localFile('books/'+book+'.pdf')
+  for(const book of ['soran','dance','ring','party'])localFile('books/'+book+'.pdf')
 })
 test('Pages project navigation and automatic advance preserve the subpath',()=>{
   const p=setup()
@@ -1105,4 +1105,45 @@ test('Pages rejects invalid statistics URLs and falls back to private local hist
     assert.equal(p.run('audience.enabled'),false)
     assert.equal(p.run('scores().find(r=>r.id==="nn01").done'),1)
   }
+})
+
+test('latest Mandarin EP is featured and separate from both K-pop collections',()=>{
+  const p=setup({},'home')
+  const titles=['金耳環','別動，我來','一腳蹬']
+  assert.match(p.get('hero').innerHTML,/data-id="party".*散席以後/)
+  assert.match(p.get('shelf').innerHTML,/recordlane[^>]*><button data-act="nav" data-id="party"/)
+  assert.equal(p.run('release.tracks.length'),99)
+  assert.equal(p.run('bonus.tracks.length'),45)
+  p.act('nav','party')
+  assert.equal(p.window.location.href,pagesBase.href+'?album=party')
+  assert.match(p.get('shelf').innerHTML,/books[/]party.pdf/)
+  assert.doesNotMatch(p.get('hero').innerHTML,/K-POP|精華串聽/)
+  const linked=setup({},'party')
+  assert.equal(linked.run('visible.length'),3)
+  assert.equal(linked.current(),'party1')
+  linked.act('allplay')
+  for(let i=0;i<titles.length;i++){
+    const id='party'+(i+1)
+    assert.equal(linked.current(),id)
+    assert.equal(linked.run('track.title'),titles[i])
+    assert.equal(linked.audio.currentSrc,pagesBase.href+'audio/'+id+'.m4a')
+    linked.act('lyrics',id)
+    assert.match(linked.get('panel').innerHTML,/data-act="line"/)
+    linked.act('close')
+    linked.finish()
+  }
+  assert.equal(linked.logs().filter(r=>r.done).length,3)
+  assert.equal(linked.current(),'party1')
+})
+test('background playback remuxes the Mandarin EP and updates tracks on return',async()=>{
+  const p=setup({},'party',true)
+  p.act('allplay')
+  await p.settle()
+  assert.equal(p.run('chapters.ids.length'),3)
+  p.visibility(true)
+  p.jump(p.run('chapters.starts[2]')+2)
+  p.visibility(false)
+  assert.equal(p.current(),'party3')
+  assert.equal(p.logs().filter(r=>r.done).length,2)
+  assert.equal(p.count(),1)
 })
